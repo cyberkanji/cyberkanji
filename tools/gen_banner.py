@@ -39,7 +39,7 @@ MONO = (
 )
 
 CHROME = 46
-MARK_SCALE = 14
+MARK_SCALE = 12
 MARK_TRACKING = 2
 MARK_TEXT = "kanji"
 
@@ -53,8 +53,13 @@ LINES = [
     ("", "fuzzing windows kernel drivers one engine per execution", DIM, MID, 5.1),
 ]
 
-LINE_HEIGHT = 25
-BODY_TOP = 252
+# The README renders the banner at roughly two thirds of its natural width, so
+# the body is set larger than a terminal would be: at 20px it still lands near
+# 13px on the profile page instead of turning into grey mush.
+BODY_FONT = 20
+BODY_CHAR = BODY_FONT * 0.47
+LINE_HEIGHT = 28
+BODY_TOP = 240
 BODY_LEFT = 92
 
 
@@ -80,7 +85,7 @@ def wordmark() -> str:
     """Three copies of the same glyphs: body, glow, and two glitch offsets."""
     width = pixelfont.measure(MARK_TEXT, MARK_SCALE, MARK_TRACKING)
     x = (WIDTH - width) / 2
-    y = 80
+    y = 74
 
     glyphs = pixelfont.rects(MARK_TEXT, x, y, MARK_SCALE, TEXT, MARK_TRACKING)
     hot = pixelfont.rects(MARK_TEXT, x, y, MARK_SCALE, RED_HOT, MARK_TRACKING)
@@ -120,9 +125,9 @@ def wordmark() -> str:
 def tagline() -> str:
     text = "windows internals · kernel drivers · emulation · reverse engineering"
     return f"""
-  <text x="{WIDTH / 2}" y="206" text-anchor="middle" font-family="{MONO}" font-size="16"
+  <text x="{WIDTH / 2}" y="196" text-anchor="middle" font-family="{MONO}" font-size="17"
         fill="{MID}" letter-spacing="1.2">{text}</text>
-  <line x1="{(WIDTH - 520) / 2}" y1="230" x2="{(WIDTH + 520) / 2}" y2="230" stroke="{RED}"
+  <line x1="{(WIDTH - 560) / 2}" y1="218" x2="{(WIDTH + 560) / 2}" y2="218" stroke="{RED}"
         stroke-opacity="0.35"/>
 """
 
@@ -133,12 +138,12 @@ def body() -> str:
         y = BODY_TOP + index * LINE_HEIGHT
         # Width is pinned per line, so the reveal ends on the last glyph no
         # matter which monospace face the viewer has.
-        length = len(text) * 7.9
-        total = length + len(prefix) * 7.9
+        length = len(text) * BODY_CHAR
+        total = length + len(prefix) * BODY_CHAR
         clip = f"line{index}"
         out.append(
-            f'<clipPath id="{clip}"><rect x="{BODY_LEFT - 4}" y="{y - 18}" '
-            f'width="{total + 6:.0f}" height="30">'
+            f'<clipPath id="{clip}"><rect x="{BODY_LEFT - 4}" y="{y - 24}" '
+            f'width="{total + 6:.0f}" height="36">'
             f'<animate attributeName="width" from="0" to="{total + 6:.0f}" '
             f'begin="{delay}s" dur="{max(0.35, len(text) * 0.028):.2f}s" fill="freeze"/>'
             f"</rect></clipPath>"
@@ -147,13 +152,13 @@ def body() -> str:
         x = BODY_LEFT
         if prefix:
             out.append(
-                f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="17" '
-                f'textLength="{len(prefix) * 7.9:.0f}" lengthAdjust="spacing" '
+                f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="{BODY_FONT}" '
+                f'textLength="{len(prefix) * BODY_CHAR:.0f}" lengthAdjust="spacing" '
                 f'fill="{prefix_colour}">{prefix}</text>'
             )
-            x += len(prefix) * 7.9
+            x += len(prefix) * BODY_CHAR
         out.append(
-            f'<text x="{x:.0f}" y="{y}" font-family="{MONO}" font-size="17" '
+            f'<text x="{x:.0f}" y="{y}" font-family="{MONO}" font-size="{BODY_FONT}" '
             f'textLength="{length:.0f}" lengthAdjust="spacing" '
             f'fill="{body_colour}">{text}</text>'
         )
@@ -162,7 +167,7 @@ def body() -> str:
 
 
 def footer() -> str:
-    y = HEIGHT - 30
+    y = HEIGHT - 28
     return f"""
   <line x1="30" y1="{y - 22}" x2="{WIDTH - 30}" y2="{y - 22}" stroke="{BORDER}"/>
   <text x="34" y="{y}" font-family="{MONO}" font-size="12" fill="{DIM}">cyberkanji.pages.dev</text>
