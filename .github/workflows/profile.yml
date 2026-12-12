@@ -1,0 +1,61 @@
+name: profile
+
+# Refreshes the generated cards from live data: repository descriptions, the
+# activity counters, the heatmap, the language bar.
+#
+# The banner is deliberately not rebuilt here. Its wordmark is an outlined
+# licensed display face that lives on the workstation, not in the repository,
+# and the banner only changes when its generator does. `tools/gen_banner.py`
+# refuses to run without the font rather than quietly shipping a different one.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/gen_projects.py"
+      - "tools/gen_stats.py"
+      - "tools/typeface.py"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: true
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fontTools
+        run: pip install fonttools
+
+      - name: Render the cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_LOGIN: cyberkanji
+        run: |
+          python tools/gen_projects.py
+          python tools/gen_stats.py
+
+      - name: Commit if anything moved
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/projects.svg assets/stats.svg
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "chore: refresh profile assets"
+          git push
+
