@@ -29,8 +29,8 @@ import pixelfont  # noqa: E402
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "cyberkanji")
 
-WIDTH = 1280
-HEIGHT = 420
+WIDTH = 1000
+HEIGHT = 520
 
 BG = "#080808"
 BORDER = "#211d1d"
@@ -172,7 +172,7 @@ def counters(data):
         use = scale if len(text) <= 4 else 4
         width = pixelfont.measure(text, use, 1)
         x = cx - width / 2
-        y = 106
+        y = 100
         out.append(pixelfont.rects(text, x, y, use, TEXT, 1))
         out.append(
             f'<text x="{cx:.0f}" y="{y + pixelfont.HEIGHT * use + 26:.0f}" text-anchor="middle" '
@@ -193,7 +193,7 @@ def heatmap(data):
     # centred grid in a wide panel reads as a mistake, and it drifts sideways
     # every time the account gains a week.
     x0 = 40
-    y0 = 226
+    y0 = 210
 
     out = []
     # Month labels, from the first day of each week that starts a new month.
@@ -288,10 +288,10 @@ def languages(data):
     if total == 0:
         return ""
 
-    left = 470
+    left = 40
     right = WIDTH - 40
     bar_width = right - left
-    y = 258
+    y = 400
 
     out = [
         f'<text x="{left}" y="{y - 22}" font-family="{MONO}" font-size="11" fill="{DIM}" '

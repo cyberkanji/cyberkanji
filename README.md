@@ -34,7 +34,7 @@ I have entered.
 
 <br>
 
-<img src="assets/stats.svg" alt="activity, repositories, stars, followers, languages" width="1280">
+<img src="assets/stats.svg" alt="activity, repositories, stars, followers, languages" width="1000">
 
 <br>
 

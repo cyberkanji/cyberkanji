@@ -120,7 +120,7 @@ def wordmark() -> str:
 def tagline() -> str:
     text = "windows internals · kernel drivers · emulation · reverse engineering"
     return f"""
-  <text x="{WIDTH / 2}" y="206" text-anchor="middle" font-family="{MONO}" font-size="15"
+  <text x="{WIDTH / 2}" y="206" text-anchor="middle" font-family="{MONO}" font-size="16"
         fill="{MID}" letter-spacing="1.2">{text}</text>
   <line x1="{(WIDTH - 520) / 2}" y1="230" x2="{(WIDTH + 520) / 2}" y2="230" stroke="{RED}"
         stroke-opacity="0.35"/>
@@ -137,8 +137,8 @@ def body() -> str:
         total = length + len(prefix) * 7.9
         clip = f"line{index}"
         out.append(
-            f'<clipPath id="{clip}"><rect x="{BODY_LEFT - 4}" y="{y - 18}" width="0" '
-            f'height="30">'
+            f'<clipPath id="{clip}"><rect x="{BODY_LEFT - 4}" y="{y - 18}" '
+            f'width="{total + 6:.0f}" height="30">'
             f'<animate attributeName="width" from="0" to="{total + 6:.0f}" '
             f'begin="{delay}s" dur="{max(0.35, len(text) * 0.028):.2f}s" fill="freeze"/>'
             f"</rect></clipPath>"
@@ -147,13 +147,13 @@ def body() -> str:
         x = BODY_LEFT
         if prefix:
             out.append(
-                f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="15" '
+                f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="17" '
                 f'textLength="{len(prefix) * 7.9:.0f}" lengthAdjust="spacing" '
                 f'fill="{prefix_colour}">{prefix}</text>'
             )
             x += len(prefix) * 7.9
         out.append(
-            f'<text x="{x:.0f}" y="{y}" font-family="{MONO}" font-size="15" '
+            f'<text x="{x:.0f}" y="{y}" font-family="{MONO}" font-size="17" '
             f'textLength="{length:.0f}" lengthAdjust="spacing" '
             f'fill="{body_colour}">{text}</text>'
         )
