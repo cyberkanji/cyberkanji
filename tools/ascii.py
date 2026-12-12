@@ -1,26 +1,29 @@
-"""The wordmark, drawn as FIGlet art instead of as a line of text.
+﻿"""The wordmark, drawn as FIGlet art instead of as a line of text.
 
 The portfolio opens with the name set in FIGlet's `fraktur` -- a picture of the
 word built out of `8`, `@`, `*`, quotes, backticks, slashes and carets. It is
 not a typeface; it is a grid. That is the whole point: it is made of characters
 that exist on a keyboard.
 
-Two ways to put that grid into an SVG. Set it as `<text>` and hope the renderer
-picks a monospace face with the advance the art was drawn at -- which is exactly
-the bug this replaced: one browser resolved `ui-monospace` wide enough that the
-glyphs collided, another resolved it narrow enough that the word fell apart.
-Or place every cell yourself, with the glyph outlines from the bundled face, at
-an exact x and y. That is what this does. The result is identical on Windows,
-macOS, Linux and inside GitHub's image proxy, and the cell size is a number the
-caller controls instead of something a font stack decides.
+Putting that grid into an SVG has one requirement that a proportional face
+cannot meet: **every character must occupy exactly one cell, at one size.** Set
+it as `<text>` with a font stack and the browser picks the advance; outline it
+from a display face and the wide glyphs (`@`, `&`) push their neighbours apart
+and the picture comes apart into a pile of strokes. Both of those shipped and
+both broke.
 
-The character cells keep the terminal ratio the art was drawn at (0.6 of the
-font size wide, 1.2 tall), so the picture holds together; the outlines are the
-display face from typeface.py, so the strokes have weight instead of hairline.
+So: one monospace face, JetBrains Mono (SIL OFL, bundled under `tools/fonts/`,
+advance exactly 0.60 em on every glyph), one font size for the whole picture,
+and every cell placed by this build. `cell = 0.60 * size` and `line = 2 * cell`
+are the terminal metrics the art was drawn in -- 1:2 cell, 1.2 line-height --
+so the strokes connect across rows the way they do in a shell. The outlines are
+paths, so the result is byte-identical on Windows, macOS, Linux and inside
+GitHub's image proxy, and there is no font dependency at render time.
 
-    group = ascii.wordmark(x, baseline, cell, size, line)
-    # group["defs"]  -> one <path> per distinct character
-    # group["body"]  -> one <use> per cell, already positioned
+    cells = ascii.wordmark(x, baseline, cell, "k")
+    # cells["defs"]  -> one <path> per distinct character
+    # cells["body"]  -> one <use> per cell, already positioned
+    # cells["width"], cells["height"] -> the picture's box in px
 """
 
 import os
@@ -50,6 +53,12 @@ TABLE = [
 COLUMNS = max(len(row) for row in TABLE)
 ROWS = len(TABLE)
 
+# JetBrains Mono advances 0.60 em on every glyph, which is the cell the FIGlet
+# art was drawn in. Line pitch is two cells -- a terminal's 1.2 line-height at
+# that advance -- so a row of `8`s stacks directly on the row below it.
+ADVANCE = 0.60
+LINE_RATIO = 2.0
+
 # One Face for the process; outlining 825 cells through a fresh TTFont each
 # time is the difference between a second and a minute.
 _FACE = None
@@ -59,7 +68,7 @@ _GLYPH = {}
 def _face():
     global _FACE
     if _FACE is None:
-        _FACE = T.Face(T.SHOW_FACE)
+        _FACE = T.Face(T.MONO_FACE, {"wght": 800})
     return _FACE
 
 
@@ -70,7 +79,7 @@ def _glyph(char):
     face = _face()
     name = face.cmap.get(ord(char))
     if name is None:
-        raise KeyError(f"{char!r} is not in {os.path.basename(T.SHOW_FACE)}")
+        raise KeyError(f"{char!r} is not in {os.path.basename(T.MONO_FACE)}")
     from fontTools.pens.svgPathPen import SVGPathPen
 
     pen = SVGPathPen(face.glyphs, ntos=lambda value: f"{value:.1f}")
@@ -80,16 +89,17 @@ def _glyph(char):
     return entry
 
 
-def wordmark(x: float, baseline: float, cell: float, size: float, line: float,
-             prefix: str = "a") -> dict:
+def wordmark(x: float, baseline: float, cell: float, prefix: str = "a") -> dict:
     """Outlines the art into a group the caller can `<use>` as many times as it likes.
 
     `baseline` is the baseline of the first row, `cell` the width of one
-    character cell, `size` the font size the glyphs are drawn at, `line` the
-    distance between rows. Returns `{"defs": str, "body": str, "width": float,
-    "height": float}`.
+    character cell. Font size follows from the face's advance, row pitch follows
+    from the cell -- both fixed, so no caller can break the grid. Returns
+    `{"defs": str, "body": str, "width": float, "height": float}`.
     """
     face = _face()
+    size = cell / ADVANCE
+    line = cell * LINE_RATIO
     scale = size / face.upem
 
     defs = []
@@ -103,17 +113,10 @@ def wordmark(x: float, baseline: float, cell: float, size: float, line: float,
         for column, char in enumerate(row):
             if char == " ":
                 continue
-            _, advance = _glyph(char)
-            # A terminal cell is one advance wide; a proportional face is not.
-            # Compress the wide glyphs (`@`, `&`, `8`) until each one fits its
-            # cell, and leave the narrow ones alone -- that is what keeps the
-            # picture a grid instead of a pile.
-            shrink = min(scale, cell * 0.96 / advance)
-            offset = (cell - advance * shrink) / 2.0
             cells.append(
                 f'<use href="#{prefix}{ord(char)}" transform="translate('
-                f'{x + column * cell + offset:.1f} {y:.1f}) scale({shrink:.5f} '
-                f'{-shrink:.5f})"/>'
+                f'{x + column * cell:.1f} {y:.1f}) scale({scale:.5f} '
+                f'{-scale:.5f})"/>'
             )
 
     return {
@@ -122,3 +125,4 @@ def wordmark(x: float, baseline: float, cell: float, size: float, line: float,
         "width": COLUMNS * cell,
         "height": ROWS * line,
     }
+

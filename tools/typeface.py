@@ -31,6 +31,10 @@ FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 SHOW_FACE = os.path.join(FONT_DIR, "SairaCondensed-Bold.ttf")
 
+# The wordmark is FIGlet art, which is a character grid and only holds together
+# in a face with one advance for every glyph. JetBrains Mono is 0.60 em flat.
+MONO_FACE = os.path.join(FONT_DIR, "JetBrainsMono.ttf")
+
 
 class Face:
     def __init__(self, path, axes=None):

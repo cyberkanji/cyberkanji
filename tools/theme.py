@@ -154,8 +154,8 @@ def gradients(prefix: str = "") -> str:
     </radialGradient>
     <linearGradient id="{p}mark" x1="0" y1="0" x2="0.12" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.52" stop-color="#e8e8e8"/>
-      <stop offset="1" stop-color="#8c8c8c"/>
+      <stop offset="0.5" stop-color="#e2e2e2"/>
+      <stop offset="1" stop-color="#717171"/>
     </linearGradient>
     <linearGradient id="{p}panel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#121212"/>
