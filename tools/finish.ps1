@@ -14,11 +14,44 @@ $ErrorActionPreference = 'Stop'
 
 $gh = (Get-Command gh -ErrorAction SilentlyContinue).Source
 if (-not $gh) { $gh = 'C:\Program Files\GitHub CLI\gh.exe' }
-if (-not (Test-Path $gh)) { throw 'gh not found' }
+if (-not $gh) { throw 'gh not found' }
 
-Write-Host 'requesting user + workflow scopes...'
+# The device flow authorises whatever GitHub account the browser is signed into,
+# but `gh auth refresh` only upgrades the account the CLI is already logged in
+# as. When those are two different people the refresh fails with "received
+# credentials for X", which reads like a bad password and is not one. Check the
+# identity first so the failure names the real problem.
+$remote = (git -C (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)) remote get-url origin) -replace '.*[:/]([^/]+)/[^/]+(\.git)?$', '$1'
+$active = (& $gh api user --jq .login 2>$null)
+if (-not $active) { throw 'gh is not authenticated - run: gh auth login' }
+if ($remote -and $active -ne $remote) {
+  throw @"
+gh is logged in as '$active', but this repository belongs to '$remote'.
+The device flow will authorise the account in the browser; the CLI will then
+refuse the grant because it is upgrading the wrong account.
+
+Switch first, then run this again:
+
+    gh auth login -h github.com -p https -w -s "repo,read:org,user,workflow,gist"
+
+and sign the browser into '$remote'.
+"@
+}
+
+Write-Host "authenticated as $active - requesting user + workflow scopes..."
 & $gh auth refresh -h github.com -s user -s workflow
-if ($LASTEXITCODE -ne 0) { throw 'auth refresh declined' }
+if ($LASTEXITCODE -ne 0) {
+  throw @"
+The grant was refused. This is the stored-account mismatch, not a bad password:
+the browser authorised one account while gh is upgrading the one recorded in its
+own config. Re-register the account, then run this script again:
+
+    gh auth logout -h github.com
+    gh auth login -h github.com -p https -w -s "repo,read:org,user,workflow"
+
+The login asks for the same scopes, so the refresh above becomes a no-op.
+"@
+}
 
 $fields = @{
   name     = 'kanji'
