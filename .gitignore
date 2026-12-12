@@ -11,3 +11,5 @@ preview2.html
 *.png
 scratch/
 scratch-*
+q-*.svg
+q-*.html

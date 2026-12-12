@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg?v=4" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
+<img src="assets/banner.svg?v=5" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
 
 </div>
 
@@ -16,7 +16,7 @@ I have entered.
 
 <br>
 
-<img src="assets/projects.svg?v=4" alt="selected work: kagi, meido, oni, shinigami" width="1000">
+<img src="assets/projects.svg?v=5" alt="selected work: kagi, meido, oni, shinigami" width="1000">
 
 <div align="center">
 <sub>
@@ -31,11 +31,11 @@ I have entered.
 
 <br>
 
-<img src="assets/stats.svg?v=4" alt="activity, repositories, stars, followers, languages" width="1000">
+<img src="assets/stats.svg?v=5" alt="activity, repositories, stars, followers, languages" width="1000">
 
 <br>
 
-## what I work in
+## 【 技 】 what I work in
 
 <table>
 <tr>
@@ -77,19 +77,20 @@ pentesting · red team
 
 <br>
 
-## the bench
+## 【 匠 】 the bench
 
 Most of what I build ends up as a tool with a console, a monospaced grid and no
 framework. This profile is the same: the banner, the work card and the activity
-card above are generated SVGs, drawn in black and white only — no accent colour,
-no hue to lean on, so position, weight and five steps of grey do the work. The
-display face is Saira Condensed, bundled in this repository under the SIL Open
-Font License and outlined into paths at build time, so the wordmark is the same
-curves on every OS without a webfont; the headings and counters use the same
-face; the repository rows are read from the API, so the descriptions on this page
-are the descriptions on the repositories; the heatmap and the language bar come
-from the same query; a workflow refreshes it daily. Nothing here is a
-third-party widget with a theme argument.
+card above are generated SVGs, black and white only — no accent colour, so
+gradient, weight and five steps of grey do the work. The name is not set in a
+typeface: it is FIGlet art, the same fraktur the portfolio opens with, built out
+of `8`, `@`, `*`, quotes and backticks, with every cell placed by the build.
+The glyphs are outlined from Saira Condensed, bundled here under the SIL Open
+Font License, so the picture is identical on every OS without a webfont; the
+headings and counters use the same face; the repository rows are read from the
+API, so the descriptions on this page are the descriptions on the repositories;
+the heatmap and the language bar come from the same query; a workflow refreshes
+it daily. Nothing here is a third-party widget with a theme argument.
 
 ```
 kanji@bench:~$ ls ~/projects

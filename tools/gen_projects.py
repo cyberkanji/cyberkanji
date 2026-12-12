@@ -173,8 +173,8 @@ def row(index, entry, y):
   <g>
     <text x="{MARGIN}" y="{y + 6}" font-family="{MONO}" font-size="12" fill="{DIM}"
           letter-spacing="1.4">{number}</text>
-    {TH.skull(MARGIN + 34, y - 8, 13, TEXT, 0.55)}
-    <g fill="{TEXT}">{T.emit(title, text_x, y + 10)}</g>
+    {TH.emblem(MARGIN + 30, y - 12, 18, TEXT, 0.55, 5 + index)}
+    <g fill="url(#p-mark)">{T.emit(title, text_x, y + 10)}</g>
     {described}
     {dot}
     <text x="{meta_x}" y="{y + 44}" text-anchor="end" font-family="{MONO}"
@@ -189,7 +189,7 @@ def build(rows):
     height = HEAD_HEIGHT + count * ROW_HEIGHT + FOOT_HEIGHT
     heading = T.Face(T.SHOW_FACE).run("selected work", size=30, tracking=1.1)
     head = f"""
-  <g fill="{TEXT}">{T.emit(heading, MARGIN - 1, HEAD_HEIGHT - 6)}</g>
+  <g fill="url(#p-mark)">{T.emit(heading, MARGIN - 1, HEAD_HEIGHT - 6)}</g>
   <text x="{WIDTH - MARGIN}" y="{HEAD_HEIGHT - 12}" text-anchor="end" font-family="{MONO}"
         font-size="11.5" fill="{DIM}">in reading order · public</text>
   <line x1="{MARGIN}" y1="{HEAD_HEIGHT}" x2="{WIDTH - MARGIN}" y2="{HEAD_HEIGHT}"
@@ -220,6 +220,7 @@ def build(rows):
      aria-label="selected work: {" , ".join(entry["name"] for entry in rows)}">
   <title>selected work</title>
   <defs>
+    {TH.gradients("p")}
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="#ffffff" opacity="0.022"/>
     </pattern>
@@ -228,7 +229,7 @@ def build(rows):
     </clipPath>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="{WIDTH}" height="{height}" fill="{BG}"/>
+    <rect width="{WIDTH}" height="{height}" fill="url(#p-bg)"/>
     <rect width="{WIDTH}" height="{height}" fill="url(#scan)"/>
     {TH.brackets(10, 10, WIDTH - 20, height - 20, 16, TH.BORDER_HI, 1)}
     {strip(count)}{head}{body}{foot}

@@ -57,14 +57,16 @@ def dots(seed: int, count: int) -> str:
     return "".join(out)
 
 
-def skull(x: float, y: float, size: float, fill: str, opacity: float = 1.0) -> str:
+def skull(x: float, y: float, size: float, fill: str, opacity: float = 1.0,
+          idx: int = 0) -> str:
     """A geometric skull, 100 units wide, drawn at `size` pixels.
 
     Solid cranium, two sockets, a nose wedge and five teeth, all cut with a mask
     so a translucent watermark still shows background through the sockets.
+    `idx` disambiguates the mask id when two skulls land on the same pixel.
     """
     s = size / 100.0
-    identifier = f"skull{int(x)}{int(y)}{int(size)}"
+    identifier = f"skull{int(x)}{int(y)}{int(size)}{idx}"
     return f"""
   <g transform="translate({x:.1f} {y:.1f}) scale({s:.5f})" opacity="{opacity}">
     <mask id="{identifier}">
@@ -99,3 +101,73 @@ def brackets(x: float, y: float, w: float, h: float, length: float = 22,
             f'fill="none" stroke="{colour}" stroke-width="{width}"/>'
         )
     return "".join(out)
+
+
+def emblem(x: float, y: float, size: float, colour: str = TEXT,
+           opacity: float = 1.0, idx: int = 0) -> str:
+    """The cell mark: a skull inside a ring, torn by three glitch slices.
+
+    Drawn in a 100-unit box so one call sizes it anywhere from a 12-pixel row
+    bullet to a 240-pixel watermark. The tear is a mask on the body plus a
+    clipped copy displaced right -- the slices read as damage rather than as
+    decoration because nothing else in the frame is offset.
+    """
+    s = size / 100.0
+    mask = f"em{idx}"
+    band = f"eb{idx}"
+    body = (
+        f'<circle cx="50" cy="50" r="45" fill="none" stroke="{colour}" stroke-width="5.5"/>'
+        f'<circle cx="50" cy="50" r="36.5" fill="none" stroke="{colour}" stroke-width="1.3" '
+        f'opacity="0.5"/>'
+        f'<g transform="translate(21 12) scale(0.58)">{skull(0, 0, 100, colour, 1, idx)}</g>'
+    )
+    return f"""
+  <g transform="translate({x:.1f} {y:.1f}) scale({s:.5f})" opacity="{opacity}">
+    <mask id="{mask}">
+      <rect width="100" height="100" fill="#fff"/>
+      <rect x="0" y="44" width="100" height="4.5" fill="#000"/>
+      <rect x="0" y="66" width="100" height="3.6" fill="#000"/>
+      <rect x="49" y="44" width="7" height="26" fill="#000"/>
+    </mask>
+    <clipPath id="{band}">
+      <rect x="0" y="44" width="100" height="4.5"/>
+      <rect x="0" y="66" width="100" height="3.6"/>
+    </clipPath>
+    <g mask="url(#{mask})">{body}</g>
+    <g clip-path="url(#{band})" transform="translate(7 0)">{body}</g>
+  </g>"""
+
+
+def gradients(prefix: str = "") -> str:
+    """The three fill definitions every card shares.
+
+    Flat black on flat black is a poster; these give the frame depth without
+    introducing a hue. `mark` runs white to mid so a large wordmark has weight
+    at the top and settles at the baseline the way lit type does.
+    """
+    p = f"{prefix}-" if prefix else ""
+    return f"""
+    <radialGradient id="{p}bg" cx="0.32" cy="0.06" r="0.92">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="0.45" stop-color="#0c0c0c"/>
+      <stop offset="1" stop-color="#040404"/>
+    </radialGradient>
+    <linearGradient id="{p}mark" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.52" stop-color="#e8e8e8"/>
+      <stop offset="1" stop-color="#8c8c8c"/>
+    </linearGradient>
+    <linearGradient id="{p}panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121212"/>
+      <stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="{p}bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="0.55" stop-color="#9a9a9a"/>
+      <stop offset="1" stop-color="#3c3c3c"/>
+    </linearGradient>
+    <linearGradient id="{p}sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>"""

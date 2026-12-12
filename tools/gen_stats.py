@@ -259,7 +259,7 @@ def counters(data):
             size_here = size * (slot - 28) / run["width"]
             run = face.run(text, size=size_here, tracking=1.2)
         x = cx - run["width"] / 2
-        out.append(f'<g fill="{TEXT}">{T.emit(run, x, baseline)}</g>')
+        out.append(f'<g fill="url(#s-mark)">{T.emit(run, x, baseline)}</g>')
         out.append(
             f'<text x="{cx:.0f}" y="{baseline + 26:.0f}" text-anchor="middle" '
             f'font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1.6">'
@@ -387,7 +387,7 @@ def build(data):
     height = geo["height"]
     title = T.Face(T.SHOW_FACE).run("activity", size=30, tracking=1.2)
     header = (
-        f'<g fill="{TEXT}">{T.emit(title, MARGIN - 1, 47)}</g>'
+        f'<g fill="url(#s-mark)">{T.emit(title, MARGIN - 1, 47)}</g>'
         f'<text x="{WIDTH - MARGIN}" y="42" text-anchor="end" font-family="{MONO}" '
         f'font-size="12" fill="{DIM}">since {data["created"]} · '
         f'{fmt(data["contributions"])} contributions · '
@@ -397,9 +397,13 @@ def build(data):
      viewBox="0 0 {WIDTH} {height}" role="img"
      aria-label="contribution activity for {data['login']}">
   <title>activity</title>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" fill="{BG}"
-        stroke="{BORDER}"/>
+  <defs>
+    {TH.gradients("s")}
+  </defs>
+  <rect width="{WIDTH}" height="{height}" fill="url(#s-bg)"/>
   {TH.brackets(10, 10, WIDTH - 20, height - 20, 16, TH.BORDER_HI, 1)}
+  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" fill="none"
+        stroke="{BORDER}"/>
   <line x1="32" y1="{DIVIDER_1}" x2="{WIDTH - 32}" y2="{DIVIDER_1}" stroke="{BORDER}"/>
   {header}
   {counters(data)}
@@ -409,6 +413,7 @@ def build(data):
   <line x1="32" y1="{height - 26}" x2="{WIDTH - 32}" y2="{height - 26}" stroke="{BORDER}"/>
   <text x="{MARGIN}" y="{height - 9}" font-family="{MONO}" font-size="11" fill="{DIM}">
     generated from the github api — no third-party widgets</text>
+  {TH.emblem(WIDTH - MARGIN - 110, height - 24, 14, DIM, 0.9, 4)}
   <text x="{WIDTH - MARGIN}" y="{height - 9}" text-anchor="end" font-family="{MONO}"
         font-size="11" fill="{DIM}">{data['login']}</text>
 </svg>
