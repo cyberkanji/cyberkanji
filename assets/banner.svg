@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="528"
-     viewBox="0 0 1280 528" role="img"
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="580"
+     viewBox="0 0 1280 580" role="img"
      aria-label="kanji — systems developer, reverse engineer, pentester">
   <title>kanji</title>
   <defs>
@@ -24,16 +24,16 @@
       <stop offset="100%" stop-color="#e8543f" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="frame">
-      <rect x="0" y="0" width="1280" height="528" rx="10"/>
+      <rect x="0" y="0" width="1280" height="580" rx="10"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="1280" height="528" fill="#080808"/>
-    <rect width="1280" height="528" fill="url(#wash)"/>
-    <rect width="1280" height="528" fill="url(#scan)"/>
+    <rect width="1280" height="580" fill="#080808"/>
+    <rect width="1280" height="580" fill="url(#wash)"/>
+    <rect width="1280" height="580" fill="url(#scan)"/>
     <rect x="0" y="-160" width="1280" height="160" fill="url(#sweep)">
-      <animate attributeName="y" from="-160" to="588" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="y" from="-160" to="640" dur="8s" repeatCount="indefinite"/>
     </rect>
     
   <rect x="0.5" y="0.5" width="1279" height="44" fill="#0d0c0c"/>
@@ -44,17 +44,17 @@
   <text x="1254" y="27" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11"
         fill="#454540">zsh</text>
 
-  <text x="64" y="96" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" fill="#6a6a58"
+  <text x="64" y="88" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" fill="#6a6a58"
         letter-spacing="2.6" opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.5s" fill="freeze"/>
     SYSTEMS · REVERSE ENGINEERING · OFFENSIVE SECURITY
   </text>
-  <rect x="64" y="108" width="34" height="1.5" fill="#c0392b" opacity="0">
+  <rect x="64" y="100" width="34" height="1.5" fill="#c0392b" opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur="0.4s" fill="freeze"/>
     <animate attributeName="width" from="0" to="34" begin="0.4s" dur="0.5s" fill="freeze"/>
   </rect>
 
-  <rect x="742" y="96" width="474" height="304"
+  <rect x="742" y="96" width="474" height="308"
         rx="8" fill="#0b0a0a" stroke="#231e1e"/>
   <rect x="742" y="96" width="474" height="30" rx="8" fill="#100e0e"/>
   <rect x="742" y="116" width="474" height="10" fill="#100e0e"/>
@@ -75,40 +75,40 @@
     <animate attributeName="opacity" from="0" to="1" begin="3.6s" dur="0.4s" fill="freeze"/>
     ready
   </text>
-  <line x1="742" y1="366" x2="1216"
-        y2="366" stroke="#231e1e"/>
-  <text x="764" y="386" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5"
+  <line x1="742" y1="370" x2="1216"
+        y2="370" stroke="#231e1e"/>
+  <text x="764" y="390" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5"
         fill="#454540" letter-spacing="1.2">main · signed</text>
-  <text x="1196" y="386" text-anchor="end"
+  <text x="1196" y="390" text-anchor="end"
         font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" fill="#454540" letter-spacing="1.2">utf-8</text>
 
   <clipPath id="markClip">
-    <rect x="50" y="65.1" width="440.5"
-          height="348.3">
-      <animate attributeName="width" from="0" to="440.5" begin="0.55s"
+    <rect x="50" y="20.0" width="625.4"
+          height="432.0">
+      <animate attributeName="width" from="0" to="625.4" begin="0.55s"
                dur="1.05s" fill="freeze"/>
     </rect>
   </clipPath>
 
   <g clip-path="url(#markClip)">
-    <g fill="#c0392b" opacity="0.22" filter="url(#bloom)"><g transform="translate(56.0 336.0) scale(0.125977 -0.125977)">
-<path d="M756.0 0.0H512.0L311.0 463.0V0.0H82.0V1565.0H311.0V625.0L492.0 1010.0H731.0V1006.0L498.0 547.0Z" transform="translate(0.0 0)"/>
-<path d="M733.0 0.0H514.0V35.0Q436.0 23.0 358.0 11.0Q256.0 -4.0 203.0 -4.0Q78.0 -4.0 78.0 119.0V483.0Q78.0 608.0 207.0 608.0H516.0V840.0H297.0V696.0H90.0V885.0Q90.0 1010.0 219.0 1010.0H606.0Q733.0 1010.0 733.0 885.0ZM516.0 182.0V453.0H297.0V174.0Z" transform="translate(787.9 0)"/>
-<path d="M756.0 0.0H526.0V819.0L311.0 815.0V0.0H82.0V1010.0H311.0V973.0Q391.0 986.0 470.0 998.0Q568.0 1014.0 631.0 1014.0Q756.0 1014.0 756.0 891.0Z" transform="translate(1618.8 0)"/>
-<path d="M315.0 1155.0H86.0V1391.0H315.0ZM313.0 -244.0Q313.0 -369.0 186.0 -369.0H-57.0V-178.0H88.0V1010.0H313.0Z" transform="translate(2472.6 0)"/>
-<path d="M315.0 1155.0H86.0V1391.0H315.0ZM313.0 0.0H88.0V1010.0H313.0Z" transform="translate(2889.5 0)"/>
+    <g fill="#c0392b" opacity="0.22" filter="url(#bloom)"><g transform="translate(56.0 356.0) scale(0.320000 -0.320000)">
+<path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
+<path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(461.2 0)"/>
+<path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(918.5 0)"/>
+<path d="M45.0 621.0V743.0H176.0V621.0ZM-14.0 -98.0Q14.0 -98.0 27.0 -93.0Q40.0 -88.0 43.0 -78.0Q46.0 -68.0 46.0 -46.0V510.0H175.0V7.0Q175.0 -88.0 159.5 -129.5Q144.0 -171.0 106.5 -183.5Q69.0 -196.0 -14.0 -196.0Z" transform="translate(1399.7 0)"/>
+<path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1652.0 0)"/>
 </g></g>
     <g>
       <animateTransform attributeName="transform" type="translate"
         values="0 0; 0 0; -2.5 0; 2 0; 0 0; 0 0; 1.5 0; 0 0"
         keyTimes="0; 0.30; 0.315; 0.33; 0.345; 0.72; 0.735; 0.75"
         dur="6.4s" repeatCount="indefinite"/>
-      <g fill="url(#bone)"><g transform="translate(56.0 336.0) scale(0.125977 -0.125977)">
-<path d="M756.0 0.0H512.0L311.0 463.0V0.0H82.0V1565.0H311.0V625.0L492.0 1010.0H731.0V1006.0L498.0 547.0Z" transform="translate(0.0 0)"/>
-<path d="M733.0 0.0H514.0V35.0Q436.0 23.0 358.0 11.0Q256.0 -4.0 203.0 -4.0Q78.0 -4.0 78.0 119.0V483.0Q78.0 608.0 207.0 608.0H516.0V840.0H297.0V696.0H90.0V885.0Q90.0 1010.0 219.0 1010.0H606.0Q733.0 1010.0 733.0 885.0ZM516.0 182.0V453.0H297.0V174.0Z" transform="translate(787.9 0)"/>
-<path d="M756.0 0.0H526.0V819.0L311.0 815.0V0.0H82.0V1010.0H311.0V973.0Q391.0 986.0 470.0 998.0Q568.0 1014.0 631.0 1014.0Q756.0 1014.0 756.0 891.0Z" transform="translate(1618.8 0)"/>
-<path d="M315.0 1155.0H86.0V1391.0H315.0ZM313.0 -244.0Q313.0 -369.0 186.0 -369.0H-57.0V-178.0H88.0V1010.0H313.0Z" transform="translate(2472.6 0)"/>
-<path d="M315.0 1155.0H86.0V1391.0H315.0ZM313.0 0.0H88.0V1010.0H313.0Z" transform="translate(2889.5 0)"/>
+      <g fill="url(#bone)"><g transform="translate(56.0 356.0) scale(0.320000 -0.320000)">
+<path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
+<path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(461.2 0)"/>
+<path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(918.5 0)"/>
+<path d="M45.0 621.0V743.0H176.0V621.0ZM-14.0 -98.0Q14.0 -98.0 27.0 -93.0Q40.0 -88.0 43.0 -78.0Q46.0 -68.0 46.0 -46.0V510.0H175.0V7.0Q175.0 -88.0 159.5 -129.5Q144.0 -171.0 106.5 -183.5Q69.0 -196.0 -14.0 -196.0Z" transform="translate(1399.7 0)"/>
+<path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1652.0 0)"/>
 </g></g>
     </g>
     <g fill="#ff8fb8" opacity="0">
@@ -119,39 +119,39 @@
         values="0 0; 0 0; 2.5 0; -1.5 0; 0 0; 0 0; -2 0; 0 0"
         keyTimes="0; 0.30; 0.315; 0.33; 0.345; 0.72; 0.735; 0.75"
         dur="6.4s" repeatCount="indefinite"/>
-      <g transform="translate(56.0 336.0) scale(0.125977 -0.125977)">
-<path d="M756.0 0.0H512.0L311.0 463.0V0.0H82.0V1565.0H311.0V625.0L492.0 1010.0H731.0V1006.0L498.0 547.0Z" transform="translate(0.0 0)"/>
-<path d="M733.0 0.0H514.0V35.0Q436.0 23.0 358.0 11.0Q256.0 -4.0 203.0 -4.0Q78.0 -4.0 78.0 119.0V483.0Q78.0 608.0 207.0 608.0H516.0V840.0H297.0V696.0H90.0V885.0Q90.0 1010.0 219.0 1010.0H606.0Q733.0 1010.0 733.0 885.0ZM516.0 182.0V453.0H297.0V174.0Z" transform="translate(787.9 0)"/>
-<path d="M756.0 0.0H526.0V819.0L311.0 815.0V0.0H82.0V1010.0H311.0V973.0Q391.0 986.0 470.0 998.0Q568.0 1014.0 631.0 1014.0Q756.0 1014.0 756.0 891.0Z" transform="translate(1618.8 0)"/>
-<path d="M315.0 1155.0H86.0V1391.0H315.0ZM313.0 -244.0Q313.0 -369.0 186.0 -369.0H-57.0V-178.0H88.0V1010.0H313.0Z" transform="translate(2472.6 0)"/>
-<path d="M315.0 1155.0H86.0V1391.0H315.0ZM313.0 0.0H88.0V1010.0H313.0Z" transform="translate(2889.5 0)"/>
+      <g transform="translate(56.0 356.0) scale(0.320000 -0.320000)">
+<path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
+<path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(461.2 0)"/>
+<path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(918.5 0)"/>
+<path d="M45.0 621.0V743.0H176.0V621.0ZM-14.0 -98.0Q14.0 -98.0 27.0 -93.0Q40.0 -88.0 43.0 -78.0Q46.0 -68.0 46.0 -46.0V510.0H175.0V7.0Q175.0 -88.0 159.5 -129.5Q144.0 -171.0 106.5 -183.5Q69.0 -196.0 -14.0 -196.0Z" transform="translate(1399.7 0)"/>
+<path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1652.0 0)"/>
 </g>
     </g>
   </g>
 
-  <rect x="50" y="65.1" width="3"
-        height="348.3" fill="#e8543f" opacity="0">
-    <animate attributeName="x" from="50" to="487.5" begin="0.55s"
+  <rect x="50" y="20.0" width="3"
+        height="432.0" fill="#e8543f" opacity="0">
+    <animate attributeName="x" from="50" to="672.4" begin="0.55s"
              dur="1.05s" fill="freeze"/>
     <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.05;0.86;1"
              begin="0.55s" dur="1.15s" fill="freeze"/>
   </rect>
 
-  <line x1="64" y1="418" x2="534" y2="418" stroke="#c0392b"
+  <line x1="64" y1="452" x2="534" y2="452" stroke="#c0392b"
         stroke-opacity="0.45" stroke-width="1.2"/>
-  <line x1="534" y1="418" x2="1216" y2="418" stroke="#231e1e"/>
-  <text x="64" y="452" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#9a9a7c"
+  <line x1="534" y1="452" x2="1216" y2="452" stroke="#231e1e"/>
+  <text x="64" y="486" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#9a9a7c"
         letter-spacing="0.2">i take software apart to find out how it works.</text>
 
-  <line x1="64" y1="462" x2="1216" y2="462" stroke="#231e1e"/>
-  <text x="64" y="488" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#6a6a58"
+  <line x1="64" y1="514" x2="1216" y2="514" stroke="#231e1e"/>
+  <text x="64" y="540" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#6a6a58"
         letter-spacing="0.6">cyberkanji.pages.dev</text>
-  <text x="640.0" y="488" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
+  <text x="640.0" y="540" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
         fill="#43433c" letter-spacing="0.6">UAE · open source</text>
-  <text x="1216" y="488" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
+  <text x="1216" y="540" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
         fill="#43433c" letter-spacing="0.6">no templates</text>
 
   </g>
-  <rect x="0.5" y="0.5" width="1279" height="527" rx="10" fill="none"
+  <rect x="0.5" y="0.5" width="1279" height="579" rx="10" fill="none"
         stroke="#231e1e"/>
 </svg>

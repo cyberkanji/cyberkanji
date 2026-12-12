@@ -9,23 +9,27 @@ So the glyphs are outlined here, at build time, into `<path>` data. The result i
 a real typeface with real curves, identical on Windows, macOS, Linux and inside
 GitHub's image proxy, with no font dependency at render time.
 
-    face = Face(BAHNSCHRIFT, {"wght": 650, "wdth": 88})
+    face = Face(SHOW_FACE, {"wght": 650, "wdth": 88})
     run = face.run("kanji", size=170, tracking=6)
     # run["paths"]  -> list of (x, d) in px, baseline at y=0, y down
     # run["width"]  -> advance width in px
 
-Variable fonts are instanced with fontTools before the outlines are pulled, so
-the weight and width are chosen here, not by the viewer.
+The display face is bundled under `tools/fonts/` rather than referenced from the
+system. The first version of this used Agency FB off `C:\\Windows\\Fonts`, which
+rendered beautifully on the machine that generated it and crashed the daily
+workflow on Ubuntu, where that file does not exist. A face the build depends on
+has to travel with the build. Saira Condensed is SIL OFL, so it can.
 """
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-BAHNSCHRIFT = r"C:\Windows\Fonts\bahnschrift.ttf"
-CONSOLAS_BOLD = r"C:\Windows\Fonts\consolab.ttf"
-SEGOE_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
-AGENCY = r"C:\Windows\Fonts\AGENCYB.TTF"
+import os
+
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+
+SHOW_FACE = os.path.join(FONT_DIR, "SairaCondensed-Bold.ttf")
 
 
 class Face:

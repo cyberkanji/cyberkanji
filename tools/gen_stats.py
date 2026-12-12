@@ -264,7 +264,7 @@ def counters(data):
         ("stars", data["stars"]),
         ("followers", data["followers"]),
     ]
-    face = T.Face(T.AGENCY)
+    face = T.Face(T.SHOW_FACE)
     out = []
     slot = WIDTH / 4
     # Cap height of Agency FB is about 0.72 em; the baseline is placed so every
@@ -407,7 +407,7 @@ def languages(data, geo):
 def build(data):
     geo = layout(data)
     height = geo["height"]
-    title = T.Face(T.AGENCY).run("activity", size=30, tracking=1.2)
+    title = T.Face(T.SHOW_FACE).run("activity", size=30, tracking=1.2)
     header = (
         f'<g fill="{TEXT}">{T.emit(title, MARGIN - 1, 47)}</g>'
         f'<text x="{WIDTH - MARGIN}" y="42" text-anchor="end" font-family="{MONO}" '

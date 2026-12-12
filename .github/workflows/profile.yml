@@ -3,10 +3,9 @@ name: profile
 # Refreshes the generated cards from live data: repository descriptions, the
 # activity counters, the heatmap, the language bar.
 #
-# The banner is deliberately not rebuilt here. Its wordmark is an outlined
-# licensed display face that lives on the workstation, not in the repository,
-# and the banner only changes when its generator does. `tools/gen_banner.py`
-# refuses to run without the font rather than quietly shipping a different one.
+# The banner is not rebuilt here. It changes only when its generator does, and
+# the face it outlines is bundled under tools/fonts, so a runner could build it -
+# there is just no reason to redraw a static image every night.
 on:
   schedule:
     - cron: "17 3 * * *"

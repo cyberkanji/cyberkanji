@@ -1,10 +1,10 @@
 """Renders assets/banner.svg for the cyberkanji GitHub profile.
 
-The wordmark is a real typeface -- Agency FB, outlined into paths at build time
-(see typeface.py). A bitmap font was the first version of this banner and it
-looked like a toy next to the rest of the page; an outlined display face is the
-same mark on every OS and needs no webfont, which an `<img>`-embedded SVG cannot
-load anyway.
+The wordmark is a real typeface -- Saira Condensed, bundled under tools/fonts
+and outlined into paths at build time (see typeface.py). A bitmap font was the
+first version of this banner and it looked like a toy next to the rest of the
+page; an outlined display face is the same mark on every OS and needs no webfont,
+which an `<img>`-embedded SVG cannot load anyway.
 
 Composition: the name owns the left half at display size, a terminal card holds
 the facts on the right, and both sit inside one framed panel with a chrome bar,
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import typeface as T  # noqa: E402
 
 WIDTH = 1280
-HEIGHT = 528
+HEIGHT = 580
 
 BG = "#080808"
 PANEL = "#0b0a0a"
@@ -42,10 +42,10 @@ MONO = (
 MARGIN = 64
 CHROME = 44
 
-MARK_SIZE = 258
-MARK_TRACKING = 2
+MARK_SIZE = 320
+MARK_TRACKING = 10
 
-MARK = T.Face(T.AGENCY)
+MARK = T.Face(T.SHOW_FACE)
 
 # (prefix, text, body colour, delay)
 TERMINAL = [
@@ -60,7 +60,7 @@ TERMINAL = [
 PANEL_LEFT = 742
 PANEL_RIGHT = WIDTH - MARGIN
 PANEL_TOP = 96
-PANEL_BOTTOM = 400
+PANEL_BOTTOM = 404
 
 
 def chrome() -> str:
@@ -82,12 +82,12 @@ def chrome() -> str:
 def eyebrow() -> str:
     text = "SYSTEMS · REVERSE ENGINEERING · OFFENSIVE SECURITY"
     return f"""
-  <text x="{MARGIN}" y="96" font-family="{MONO}" font-size="10" fill="{DIM}"
+  <text x="{MARGIN}" y="88" font-family="{MONO}" font-size="10" fill="{DIM}"
         letter-spacing="2.6" opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.5s" fill="freeze"/>
     {text}
   </text>
-  <rect x="{MARGIN}" y="108" width="34" height="1.5" fill="{RED}" opacity="0">
+  <rect x="{MARGIN}" y="100" width="34" height="1.5" fill="{RED}" opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur="0.4s" fill="freeze"/>
     <animate attributeName="width" from="0" to="34" begin="0.4s" dur="0.5s" fill="freeze"/>
   </rect>
@@ -98,7 +98,7 @@ def wordmark() -> str:
     run = MARK.run("kanji", MARK_SIZE, tracking=MARK_TRACKING)
     width = run["width"]
     x = MARGIN - 8
-    baseline = 336
+    baseline = 356
     wipe = width + 26
 
     # Three layers of the same outlines: a soft red bloom, the bone body, and a
@@ -149,11 +149,11 @@ def wordmark() -> str:
 
 def rule_and_tagline() -> str:
     tagline = "i take software apart to find out how it works."
-    y = 452
+    y = 486
     return f"""
-  <line x1="{MARGIN}" y1="418" x2="{MARGIN + 470}" y2="418" stroke="{RED}"
+  <line x1="{MARGIN}" y1="452" x2="{MARGIN + 470}" y2="452" stroke="{RED}"
         stroke-opacity="0.45" stroke-width="1.2"/>
-  <line x1="{MARGIN + 470}" y1="418" x2="{WIDTH - MARGIN}" y2="418" stroke="{BORDER}"/>
+  <line x1="{MARGIN + 470}" y1="452" x2="{WIDTH - MARGIN}" y2="452" stroke="{BORDER}"/>
   <text x="{MARGIN}" y="{y}" font-family="{MONO}" font-size="17" fill="{MID}"
         letter-spacing="0.2">{tagline}</text>
 """
@@ -286,8 +286,8 @@ def build() -> str:
 
 
 def main() -> int:
-    if not os.path.exists(T.AGENCY):
-        print(f"missing {T.AGENCY}: the banner is rebuilt on a workstation only", file=sys.stderr)
+    if not os.path.exists(T.SHOW_FACE):
+        print(f"missing {T.SHOW_FACE}", file=sys.stderr)
         return 2
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     target = os.path.join(root, "assets", "banner.svg")

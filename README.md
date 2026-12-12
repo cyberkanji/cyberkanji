@@ -81,12 +81,13 @@ pentesting · red team
 
 Most of what I build ends up as a tool with a console, a monospaced grid and no
 framework. This profile is the same: the banner, the work card and the activity
-card above are generated SVGs. The wordmark is Agency FB, outlined into paths at
-build time so it renders identically everywhere without a webfont; the headings
-and counters use the same face; the repository rows are read from the API, so the
-descriptions on this page are the descriptions on the repositories; the heatmap
-and the language bar come from the same query; a workflow refreshes it daily.
-Nothing here is a third-party widget with a theme argument.
+card above are generated SVGs. The display face is Saira Condensed, bundled in
+this repository under the SIL Open Font License and outlined into paths at build
+time, so the wordmark is the same curves on every OS without a webfont; the
+headings and counters use the same face; the repository rows are read from the
+API, so the descriptions on this page are the descriptions on the repositories;
+the heatmap and the language bar come from the same query; a workflow refreshes
+it daily. Nothing here is a third-party widget with a theme argument.
 
 ```
 kanji@bench:~$ ls ~/projects

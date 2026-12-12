@@ -147,7 +147,7 @@ def wrap(text, limit):
 
 def row(index, entry, y):
     colour = LANGUAGE_COLOURS.get(entry["language"]) or FALLBACK_COLOURS[index % len(FALLBACK_COLOURS)]
-    face = T.Face(T.AGENCY)
+    face = T.Face(T.SHOW_FACE)
     title = face.run(entry["name"], size=40, tracking=0.8)
     number = f"{index + 1:02d}"
     text_x = MARGIN + 62
@@ -193,7 +193,7 @@ def row(index, entry, y):
 def build(rows):
     count = len(rows)
     height = HEAD_HEIGHT + count * ROW_HEIGHT + FOOT_HEIGHT
-    heading = T.Face(T.AGENCY).run("selected work", size=30, tracking=1.1)
+    heading = T.Face(T.SHOW_FACE).run("selected work", size=30, tracking=1.1)
     head = f"""
   <g fill="{TEXT}">{T.emit(heading, MARGIN - 1, HEAD_HEIGHT - 12)}</g>
   <text x="{WIDTH - MARGIN}" y="{HEAD_HEIGHT - 20}" text-anchor="end" font-family="{MONO}"
