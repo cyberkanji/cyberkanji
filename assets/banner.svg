@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460"
+     viewBox="0 0 1280 460" role="img"
+     aria-label="kanji — systems developer, reverse engineer, pentester">
+  <title>kanji</title>
+  <defs>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <radialGradient id="glow" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#c0392b" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#c0392b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.022"/>
+    </pattern>
+    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8543f" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e8543f" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#e8543f" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1280" height="460" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="460" fill="#080808"/>
+    <rect width="1280" height="460" fill="url(#glow)"/>
+    <rect width="1280" height="460" fill="url(#scan)"/>
+    <rect x="0" y="-140" width="1280" height="140" fill="url(#sweep)">
+      <animate attributeName="y" from="-140" to="500" dur="7s"
+               repeatCount="indefinite"/>
+    </rect>
+
+  <rect x="0.5" y="0.5" width="1279" height="46" rx="12" fill="#0d0c0c"/>
+  <rect x="0.5" y="34" width="1279" height="12" fill="#0d0c0c"/>
+  <line x1="0" y1="46" x2="1280" y2="46" stroke="#211d1d"/>
+  <circle cx="30" cy="23" r="6" fill="#5b2620"/><circle cx="51" cy="23" r="6" fill="#5b4a20"/><circle cx="72" cy="23" r="6" fill="#2c4a26"/>
+  <text x="640.0" y="28" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13"
+        fill="#666655">kanji@bench: ~/projects</text>
+  <text x="1250" y="28" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
+        fill="#4a4a42">zsh</text>
+
+  <text x="640.0" y="206" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15"
+        fill="#999977" letter-spacing="1.2">windows internals · kernel drivers · emulation · reverse engineering</text>
+  <line x1="380.0" y1="224" x2="900.0" y2="224" stroke="#c0392b"
+        stroke-opacity="0.35"/>
+
+  <g opacity="0.16" filter="url(#soft)">
+<g fill="#c8c8b8">
+<rect x="409.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="94.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="136.0" width="28.0" height="14.0"/>
+<rect x="409.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="94.0" width="42.0" height="14.0"/>
+<rect x="563.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="122.0" width="56.0" height="14.0"/>
+<rect x="507.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="563.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="507.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="549.0" y="150.0" width="28.0" height="14.0"/>
+<rect x="521.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="563.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="633.0" y="108.0" width="28.0" height="14.0"/>
+<rect x="605.0" y="122.0" width="28.0" height="14.0"/>
+<rect x="661.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="703.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="717.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="829.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="164.0" width="14.0" height="14.0"/>
+</g>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; -3 0; 0 0; 2 0; 0 0; 0 0" keyTimes="0; 0.08; 0.16; 0.22; 0.3; 1"
+      dur="5.5s" repeatCount="indefinite"/>
+<g fill="#e8543f">
+<rect x="409.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="94.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="136.0" width="28.0" height="14.0"/>
+<rect x="409.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="94.0" width="42.0" height="14.0"/>
+<rect x="563.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="122.0" width="56.0" height="14.0"/>
+<rect x="507.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="563.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="507.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="549.0" y="150.0" width="28.0" height="14.0"/>
+<rect x="521.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="563.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="633.0" y="108.0" width="28.0" height="14.0"/>
+<rect x="605.0" y="122.0" width="28.0" height="14.0"/>
+<rect x="661.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="703.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="717.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="829.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="164.0" width="14.0" height="14.0"/>
+</g>
+  </g>
+  <g opacity="0.55">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 3 0; 0 0; -2 0; 0 0; 0 0" keyTimes="0; 0.06; 0.12; 0.2; 0.28; 1"
+      dur="7.3s" repeatCount="indefinite"/>
+<g fill="#ff8fb8">
+<rect x="409.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="94.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="136.0" width="28.0" height="14.0"/>
+<rect x="409.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="94.0" width="42.0" height="14.0"/>
+<rect x="563.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="122.0" width="56.0" height="14.0"/>
+<rect x="507.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="563.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="507.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="549.0" y="150.0" width="28.0" height="14.0"/>
+<rect x="521.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="563.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="633.0" y="108.0" width="28.0" height="14.0"/>
+<rect x="605.0" y="122.0" width="28.0" height="14.0"/>
+<rect x="661.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="703.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="717.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="829.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="164.0" width="14.0" height="14.0"/>
+</g>
+  </g>
+<g fill="#c8c8b8">
+<rect x="409.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="94.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="136.0" width="28.0" height="14.0"/>
+<rect x="409.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="437.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="409.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="451.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="94.0" width="42.0" height="14.0"/>
+<rect x="563.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="521.0" y="122.0" width="56.0" height="14.0"/>
+<rect x="507.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="563.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="507.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="549.0" y="150.0" width="28.0" height="14.0"/>
+<rect x="521.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="563.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="633.0" y="108.0" width="28.0" height="14.0"/>
+<rect x="605.0" y="122.0" width="28.0" height="14.0"/>
+<rect x="661.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="605.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="661.0" y="164.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="703.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="745.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="717.0" y="164.0" width="28.0" height="14.0"/>
+<rect x="829.0" y="80.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="108.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="122.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="136.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="150.0" width="14.0" height="14.0"/>
+<rect x="829.0" y="164.0" width="14.0" height="14.0"/>
+</g>
+  <rect x="885.0" y="80" width="8.7" height="98"
+        fill="#e8543f" opacity="0.9">
+    <animate attributeName="opacity" values="0.9;0.9;0;0;0.9" keyTimes="0;0.45;0.5;0.95;1"
+             dur="1.15s" repeatCount="indefinite"/>
+  </rect>
+<clipPath id="line0"><rect x="88" y="234" width="0" height="30"><animate attributeName="width" from="0" to="69" begin="1.5s" dur="0.35s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#line0)">
+<text x="92" y="252" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="16" lengthAdjust="spacing" fill="#c0392b">$ </text>
+<text x="108" y="252" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="47" lengthAdjust="spacing" fill="#c8c8b8">whoami</text>
+</g>
+<clipPath id="line1"><rect x="88" y="259" width="0" height="30"><animate attributeName="width" from="0" to="440" begin="2.0s" dur="1.54s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#line1)">
+<text x="92" y="277" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="434" lengthAdjust="spacing" fill="#999977">kanji -- systems developer, reverse engineer, pentester</text>
+</g>
+<clipPath id="line2"><rect x="88" y="284" width="0" height="30"><animate attributeName="width" from="0" to="124" begin="3.0s" dur="0.36s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#line2)">
+<text x="92" y="302" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="16" lengthAdjust="spacing" fill="#c0392b">$ </text>
+<text x="108" y="302" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="103" lengthAdjust="spacing" fill="#c8c8b8">ls ~/projects</text>
+</g>
+<clipPath id="line3"><rect x="88" y="309" width="0" height="30"><animate attributeName="width" from="0" to="243" begin="3.5s" dur="0.84s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#line3)">
+<text x="92" y="327" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="237" lengthAdjust="spacing" fill="#c8c8b8">kagi   meido   oni   shinigami</text>
+</g>
+<clipPath id="line4"><rect x="88" y="334" width="0" height="30"><animate attributeName="width" from="0" to="140" begin="4.6s" dur="0.42s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#line4)">
+<text x="92" y="352" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="16" lengthAdjust="spacing" fill="#c0392b">$ </text>
+<text x="108" y="352" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="118" lengthAdjust="spacing" fill="#c8c8b8">cat ./currently</text>
+</g>
+<clipPath id="line5"><rect x="88" y="359" width="0" height="30"><animate attributeName="width" from="0" to="440" begin="5.1s" dur="1.54s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#line5)">
+<text x="92" y="377" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" textLength="434" lengthAdjust="spacing" fill="#999977">fuzzing windows kernel drivers one engine per execution</text>
+</g>
+  <line x1="30" y1="408" x2="1250" y2="408" stroke="#211d1d"/>
+  <text x="34" y="430" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#666655">cyberkanji.pages.dev</text>
+  <text x="1246" y="430" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
+        fill="#4a4a42">no frameworks · no templates · one bench</text>
+
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="459" rx="12" fill="none"
+        stroke="#211d1d"/>
+</svg>
