@@ -44,13 +44,16 @@ MARK_TRACKING = 2
 MARK_TEXT = "kanji"
 
 # Each entry: (prefix, body, prefix colour, body colour, delay seconds).
+# Timings are deliberately tight: the whole reveal has to be finished before a
+# visitor has read the tagline. Anything that runs past about four seconds is
+# text they never see, because the eye has already moved to the repositories.
 LINES = [
-    ("$ ", "whoami", RED, TEXT, 1.5),
-    ("", "kanji -- systems developer, reverse engineer, pentester", DIM, MID, 2.0),
-    ("$ ", "ls ~/projects", RED, TEXT, 3.0),
-    ("", "kagi   meido   oni   shinigami", DIM, TEXT, 3.5),
-    ("$ ", "cat ./currently", RED, TEXT, 4.6),
-    ("", "fuzzing windows kernel drivers one engine per execution", DIM, MID, 5.1),
+    ("$ ", "whoami", RED, TEXT, 1.1),
+    ("", "kanji -- systems developer, reverse engineer, pentester", DIM, MID, 1.5),
+    ("$ ", "ls ~/projects", RED, TEXT, 2.2),
+    ("", "kagi   meido   oni   shinigami", DIM, TEXT, 2.5),
+    ("$ ", "cat ./currently", RED, TEXT, 3.1),
+    ("", "fuzzing windows kernel drivers one engine per execution", DIM, MID, 3.4),
 ]
 
 # The README renders the banner at roughly two thirds of its natural width, so
@@ -145,7 +148,7 @@ def body() -> str:
             f'<clipPath id="{clip}"><rect x="{BODY_LEFT - 4}" y="{y - 24}" '
             f'width="{total + 6:.0f}" height="36">'
             f'<animate attributeName="width" from="0" to="{total + 6:.0f}" '
-            f'begin="{delay}s" dur="{max(0.35, len(text) * 0.028):.2f}s" fill="freeze"/>'
+            f'begin="{delay}s" dur="{max(0.3, len(text) * 0.022):.2f}s" fill="freeze"/>'
             f"</rect></clipPath>"
         )
         out.append(f'<g clip-path="url(#{clip})">')
