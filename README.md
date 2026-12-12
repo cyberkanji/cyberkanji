@@ -2,13 +2,6 @@
 
 <img src="assets/banner.svg" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
 
-<br>
-
-<a href="https://cyberkanji.pages.dev"><img alt="site" src="https://img.shields.io/badge/cyberkanji.pages.dev-0b0a0a?style=flat-square&labelColor=0b0a0a&color=c0392b"></a>
-<a href="mailto:ckvz@protonmail.com"><img alt="email" src="https://img.shields.io/badge/ckvz%40protonmail.com-0b0a0a?style=flat-square&labelColor=0b0a0a&color=c0392b"></a>
-<img alt="location" src="https://img.shields.io/badge/UAE-0b0a0a?style=flat-square&labelColor=0b0a0a&color=c0392b">
-<img alt="open source" src="https://img.shields.io/badge/open%20source-0b0a0a?style=flat-square&labelColor=0b0a0a&color=c0392b">
-
 </div>
 
 <br>
@@ -23,14 +16,18 @@ I have entered.
 
 <br>
 
-## selected work
+<img src="assets/projects.svg" alt="selected work: kagi, meido, oni, shinigami" width="1000">
 
-| | project | what it is |
-|---|---|---|
-| **01** | [**kagi**](https://github.com/cyberkanji/kagi) | External memory scanner for Windows x64. Pattern scan, module walk, overlay class resolution. Read-only — no injection, no writes. |
-| **02** | [**meido**](https://github.com/cyberkanji/meido) | Runs a Windows kernel driver without a kernel. Maps a `.sys` into Unicorn, stubs every `ntoskrnl` import, calls `DriverEntry`, dispatches IOCTLs. |
-| **03** | [**oni**](https://github.com/cyberkanji/oni) | Read-only kernel telemetry driver. Process, thread, image and handle notifications into a non-paged ring, served over a `METHOD_NEITHER` IOCTL. |
-| **04** | [**shinigami**](https://github.com/cyberkanji/shinigami) | Coverage-guided IOCTL fuzzer. Harvests a driver's control codes, proves which ones it answers by execution, then mutates until the driver faults. |
+<div align="center">
+<sub>
+
+[**01 kagi**](https://github.com/cyberkanji/kagi) ·
+[**02 meido**](https://github.com/cyberkanji/meido) ·
+[**03 oni**](https://github.com/cyberkanji/oni) ·
+[**04 shinigami**](https://github.com/cyberkanji/shinigami)
+
+</sub>
+</div>
 
 <br>
 
@@ -82,11 +79,14 @@ pentesting · red team
 
 ## the bench
 
-Most of what I build ends up as a tool with a console, a bitmap font and no
-framework. This profile is the same: the banner and the activity card above are
-generated SVGs — a 5×7 font drawn as rectangles, a heatmap rendered from the
-GitHub API, a workflow that refreshes the numbers. Nothing here is a third-party
-widget with a theme argument.
+Most of what I build ends up as a tool with a console, a monospaced grid and no
+framework. This profile is the same: the banner, the work card and the activity
+card above are generated SVGs. The wordmark is Agency FB, outlined into paths at
+build time so it renders identically everywhere without a webfont; the headings
+and counters use the same face; the repository rows are read from the API, so the
+descriptions on this page are the descriptions on the repositories; the heatmap
+and the language bar come from the same query; a workflow refreshes it daily.
+Nothing here is a third-party widget with a theme argument.
 
 ```
 kanji@bench:~$ ls ~/projects

@@ -1,8 +1,12 @@
 name: profile
 
-# Regenerates the two SVGs from live data: the counters, the heatmap and the
-# language bar. The banner is deterministic and only changes when its generator
-# does, but it runs here too so a generator fix lands without a local build.
+# Refreshes the generated cards from live data: repository descriptions, the
+# activity counters, the heatmap, the language bar.
+#
+# The banner is deliberately not rebuilt here. Its wordmark is an outlined
+# licensed display face that lives on the workstation, not in the repository,
+# and the banner only changes when its generator does. `tools/gen_banner.py`
+# refuses to run without the font rather than quietly shipping a different one.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -10,7 +14,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "tools/**"
+      - "tools/gen_projects.py"
+      - "tools/gen_stats.py"
+      - "tools/typeface.py"
       - ".github/workflows/profile.yml"
 
 permissions:
@@ -30,22 +36,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render
+      - name: Install fontTools
+        run: pip install fonttools
+
+      - name: Render the cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_LOGIN: cyberkanji
         run: |
-          python tools/gen_banner.py
+          python tools/gen_projects.py
           python tools/gen_stats.py
 
       - name: Commit if anything moved
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/banner.svg assets/stats.svg
+          git add assets/projects.svg assets/stats.svg
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
           fi
           git commit -m "chore: refresh profile assets"
           git push
+

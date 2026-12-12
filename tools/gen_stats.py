@@ -27,7 +27,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pixelfont  # noqa: E402
+import typeface as T  # noqa: E402
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "cyberkanji")
 
@@ -263,23 +263,26 @@ def counters(data):
         ("stars", data["stars"]),
         ("followers", data["followers"]),
     ]
+    face = T.Face(T.AGENCY)
     out = []
-    scale = 6
     slot = WIDTH / 4
+    # Cap height of Agency FB is about 0.72 em; the baseline is placed so every
+    # counter sits on the same line regardless of how many digits it has.
+    size = 62
+    baseline = COUNTER_TOP + size * 0.73
     for index, (label, value) in enumerate(cells):
-        # Plain digits: the bitmap font is a wordmark font, not a text font, and
-        # a thousands separator would need a glyph that sits below the baseline.
-        text = str(value)
+        text = fmt(value)
         cx = slot * index + slot / 2
+        run = face.run(text, size=size, tracking=1.5)
         # A number wider than its slot would collide with the next one; past four
-        # digits the counter steps down rather than overlapping.
-        use = scale if len(text) <= 4 else 4
-        width = pixelfont.measure(text, use, 1)
-        x = cx - width / 2
-        y = COUNTER_TOP
-        out.append(pixelfont.rects(text, x, y, use, TEXT, 1))
+        # characters the counter steps down rather than overlapping.
+        if run["width"] > slot - 28:
+            size_here = size * (slot - 28) / run["width"]
+            run = face.run(text, size=size_here, tracking=1.2)
+        x = cx - run["width"] / 2
+        out.append(f'<g fill="{TEXT}">{T.emit(run, x, baseline)}</g>')
         out.append(
-            f'<text x="{cx:.0f}" y="{y + pixelfont.HEIGHT * use + 26:.0f}" text-anchor="middle" '
+            f'<text x="{cx:.0f}" y="{baseline + 26:.0f}" text-anchor="middle" '
             f'font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1.6">'
             f"{label.upper()}</text>"
         )
@@ -403,10 +406,10 @@ def languages(data, geo):
 def build(data):
     geo = layout(data)
     height = geo["height"]
+    title = T.Face(T.AGENCY).run("activity", size=30, tracking=1.2)
     header = (
-        f'<text x="{MARGIN}" y="46" font-family="{MONO}" font-size="14" fill="{MID}" '
-        f'letter-spacing="2">ACTIVITY</text>'
-        f'<text x="{WIDTH - MARGIN}" y="46" text-anchor="end" font-family="{MONO}" '
+        f'<g fill="{TEXT}">{T.emit(title, MARGIN - 1, 47)}</g>'
+        f'<text x="{WIDTH - MARGIN}" y="42" text-anchor="end" font-family="{MONO}" '
         f'font-size="12" fill="{DIM}">since {data["created"]} · '
         f'{fmt(data["contributions"])} contributions · '
         f'{fmt(data["pull_requests"])} pull requests</text>'
