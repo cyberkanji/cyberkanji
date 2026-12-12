@@ -2,8 +2,11 @@
 
 A markdown table of projects is the single most common thing on a GitHub profile
 right after the shields. This replaces it with the same panel language as the
-banner: a chrome bar, a numbered row per project, the real description pulled
-from the API, and the language the repository is actually written in.
+banner: a numbered row per project, the real description pulled from the API, and
+the language the repository is actually written in.
+
+Monochrome, like everything else here -- see theme.py. The language cue is a grey
+value from a fixed ramp, not a brand colour, because the card has no colours.
 
 The rows are not links. GitHub serves SVG through an image proxy and strips
 interaction, so the card carries the information and a plain link line under it
@@ -17,34 +20,27 @@ GitHub CLI holds, so the same script works on a workstation.
 
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
 
-import sys
-
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import theme as TH  # noqa: E402
 import typeface as T  # noqa: E402
-from gen_stats import LANGUAGE_COLOURS, FALLBACK_COLOURS, token  # noqa: E402
+from gen_stats import collect_token  # noqa: E402
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "cyberkanji")
 
 WIDTH = 1000
 MARGIN = 40
 
-BG = "#080808"
-PANEL = "#0b0a0a"
-BORDER = "#211d1d"
-RED = "#c0392b"
-RED_HOT = "#e8543f"
-TEXT = "#e9e3d2"
-BONE = "#cfc9b6"
-MID = "#999977"
-DIM = "#666655"
-
-MONO = (
-    "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, "
-    "'DejaVu Sans Mono', monospace"
-)
+BG = TH.BG
+BORDER = TH.BORDER
+TEXT = TH.TEXT
+MID = TH.MID
+DIM = TH.DIM
+DECOR = TH.DECOR
+MONO = TH.MONO
 
 # The order is the argument. Sorted by recency the page would open on whatever
 # was touched last; this is the order the work should be read in.
@@ -52,13 +48,15 @@ PROJECTS = ["kagi", "meido", "oni", "shinigami"]
 
 ROW_HEIGHT = 104
 HEAD_HEIGHT = 84
-FOOT_HEIGHT = 42
+FOOT_HEIGHT = 46
 
 # Description cells are two lines, fixed. A wrap point that depends on the copy
 # would make every row a different height, and a card whose rows breathe by
 # however wordy a repository description happens to be reads as a mistake.
 DESC_LIMIT = 96
 DESC_CHAR = 7.3
+
+SERIAL = TH.dots(0x574F524B, 8)
 
 
 def fetch(name, bearer):
@@ -98,24 +96,19 @@ def collect(bearer):
 
 
 def html_escape(text):
-    return (
-        text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    )
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def chrome() -> str:
-    dots = "".join(
-        f'<circle cx="{MARGIN + 8 + index * 16}" cy="{HEAD_HEIGHT / 2 - 22:.0f}" r="4.5" fill="{colour}"/>'
-        for index, colour in enumerate(("#5b2620", "#5b4a20", "#2c4a26"))
-    )
+def strip(count, wide=False):
+    """Top rail: label left, serial centre, count right."""
     return f"""
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="34" fill="#100e0e"/>
-  <line x1="0" y1="34" x2="{WIDTH}" y2="34" stroke="{BORDER}"/>
-  {dots}
-  <text x="{WIDTH / 2}" y="23" text-anchor="middle" font-family="{MONO}" font-size="11"
-        fill="{DIM}" letter-spacing="0.8">~/work</text>
-  <text x="{WIDTH - MARGIN}" y="23" text-anchor="end" font-family="{MONO}" font-size="10.5"
-        fill="#454540" letter-spacing="1">public</text>
+  <text x="{MARGIN}" y="40" font-family="{MONO}" font-size="10" fill="{DIM}"
+        letter-spacing="2.6">// WORK</text>
+  <text x="{WIDTH / 2}" y="40" text-anchor="middle" font-family="{MONO}" font-size="10"
+        fill="{DECOR}" letter-spacing="2.6">SYS.{SERIAL.upper()}</text>
+  <text x="{WIDTH - MARGIN}" y="40" text-anchor="end" font-family="{MONO}" font-size="10"
+        fill="{DIM}" letter-spacing="2.6">{count} REPOSITORIES</text>
+  <line x1="{MARGIN}" y1="54" x2="{WIDTH - MARGIN}" y2="54" stroke="{BORDER}"/>
 """
 
 
@@ -131,14 +124,12 @@ def wrap(text, limit):
             index += 1
             continue
         if not current:
-            current = word[: limit - 1] + "..."
+            lines.append(word[: limit - 1] + "...")
             index = len(words)
             break
         lines.append(current)
         current = ""
-    if current and len(lines) < 2:
-        lines.append(current)
-    elif current:
+    if current:
         lines.append(current)
     if index < len(words) and lines:
         lines[-1] = lines[-1][: limit - 1].rstrip(" ,;:-") + "..."
@@ -146,7 +137,6 @@ def wrap(text, limit):
 
 
 def row(index, entry, y):
-    colour = LANGUAGE_COLOURS.get(entry["language"]) or FALLBACK_COLOURS[index % len(FALLBACK_COLOURS)]
     face = T.Face(T.SHOW_FACE)
     title = face.run(entry["name"], size=40, tracking=0.8)
     number = f"{index + 1:02d}"
@@ -155,9 +145,12 @@ def row(index, entry, y):
     stars = entry["stars"]
     meta = entry["language"]
     meta_x = WIDTH - MARGIN
+    # Grey value by position, not by language: there is no hue to differentiate
+    # with, so the ramp is the only signal and it has to be stable order-to-order.
+    shade = TH.bar_colour(index)
     dot = (
-        f'<circle cx="{meta_x - 7.5 * len(meta) - 14:.1f}" cy="{y + 40.5:.1f}" r="3.5" '
-        f'fill="{colour}"/>'
+        f'<rect x="{meta_x - 7.2 * len(meta) - 16:.1f}" y="{y + 36:.1f}" width="6" '
+        f'height="6" fill="{shade}"/>'
         if entry["language"]
         else ""
     )
@@ -180,7 +173,8 @@ def row(index, entry, y):
   <g>
     <text x="{MARGIN}" y="{y + 6}" font-family="{MONO}" font-size="12" fill="{DIM}"
           letter-spacing="1.4">{number}</text>
-    <g fill="{BONE}">{T.emit(title, text_x, y + 10)}</g>
+    {TH.skull(MARGIN + 34, y - 8, 13, TEXT, 0.55)}
+    <g fill="{TEXT}">{T.emit(title, text_x, y + 10)}</g>
     {described}
     {dot}
     <text x="{meta_x}" y="{y + 44}" text-anchor="end" font-family="{MONO}"
@@ -195,9 +189,9 @@ def build(rows):
     height = HEAD_HEIGHT + count * ROW_HEIGHT + FOOT_HEIGHT
     heading = T.Face(T.SHOW_FACE).run("selected work", size=30, tracking=1.1)
     head = f"""
-  <g fill="{TEXT}">{T.emit(heading, MARGIN - 1, HEAD_HEIGHT - 12)}</g>
-  <text x="{WIDTH - MARGIN}" y="{HEAD_HEIGHT - 20}" text-anchor="end" font-family="{MONO}"
-        font-size="11.5" fill="{DIM}">{count} repositories · in reading order</text>
+  <g fill="{TEXT}">{T.emit(heading, MARGIN - 1, HEAD_HEIGHT - 6)}</g>
+  <text x="{WIDTH - MARGIN}" y="{HEAD_HEIGHT - 12}" text-anchor="end" font-family="{MONO}"
+        font-size="11.5" fill="{DIM}">in reading order · public</text>
   <line x1="{MARGIN}" y1="{HEAD_HEIGHT}" x2="{WIDTH - MARGIN}" y2="{HEAD_HEIGHT}"
         stroke="{BORDER}"/>
 """
@@ -213,10 +207,12 @@ def build(rows):
         for index, entry in enumerate(rows)
     )
     foot = f"""
-  <text x="{MARGIN}" y="{height - 14}" font-family="{MONO}" font-size="11" fill="#43433c"
-        letter-spacing="0.6">github.com/{LOGIN}</text>
-  <text x="{WIDTH - MARGIN}" y="{height - 14}" text-anchor="end" font-family="{MONO}"
-        font-size="11" fill="#43433c" letter-spacing="0.6">all public</text>
+  <line x1="{MARGIN}" y1="{height - FOOT_HEIGHT}" x2="{WIDTH - MARGIN}"
+        y2="{height - FOOT_HEIGHT}" stroke="{BORDER}"/>
+  <text x="{MARGIN}" y="{height - 16}" font-family="{MONO}" font-size="11" fill="{DIM}"
+        letter-spacing="0.8">github.com/{LOGIN}</text>
+  <text x="{WIDTH - MARGIN}" y="{height - 16}" text-anchor="end" font-family="{MONO}"
+        font-size="11" fill="{DIM}" letter-spacing="0.8">ALL PUBLIC</text>
 """
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}"
@@ -224,31 +220,27 @@ def build(rows):
      aria-label="selected work: {" , ".join(entry["name"] for entry in rows)}">
   <title>selected work</title>
   <defs>
-    <radialGradient id="wash" cx="18%" cy="0%" r="90%">
-      <stop offset="0%" stop-color="{RED}" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="{RED}" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#ffffff" opacity="0.016"/>
+      <rect width="4" height="1" fill="#ffffff" opacity="0.022"/>
     </pattern>
     <clipPath id="frame">
-      <rect x="0" y="0" width="{WIDTH}" height="{height}" rx="10"/>
+      <rect x="0" y="0" width="{WIDTH}" height="{height}"/>
     </clipPath>
   </defs>
   <g clip-path="url(#frame)">
     <rect width="{WIDTH}" height="{height}" fill="{BG}"/>
-    <rect width="{WIDTH}" height="{height}" fill="url(#wash)"/>
     <rect width="{WIDTH}" height="{height}" fill="url(#scan)"/>
-    {chrome()}{head}{body}{foot}
+    {TH.brackets(10, 10, WIDTH - 20, height - 20, 16, TH.BORDER_HI, 1)}
+    {strip(count)}{head}{body}{foot}
   </g>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="none"
+  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" fill="none"
         stroke="{BORDER}"/>
 </svg>
 """
 
 
 def main() -> int:
-    rows = collect(token())
+    rows = collect(collect_token())
     if not rows:
         print("no repositories returned", file=sys.stderr)
         return 2

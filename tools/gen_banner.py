@@ -1,15 +1,21 @@
 """Renders assets/banner.svg for the cyberkanji GitHub profile.
 
-The wordmark is a real typeface -- Saira Condensed, bundled under tools/fonts
-and outlined into paths at build time (see typeface.py). A bitmap font was the
-first version of this banner and it looked like a toy next to the rest of the
-page; an outlined display face is the same mark on every OS and needs no webfont,
-which an `<img>`-embedded SVG cannot load anyway.
+Monochrome by construction. Every colour comes from theme.py, which carries one
+rule: black, white and the greys between. No accent, no hue. That is the theme
+the avatar already had.
 
-Composition: the name owns the left half at display size, a terminal card holds
-the facts on the right, and both sit inside one framed panel with a chrome bar,
-scanlines and a slow sweep. Everything that moves resolves inside four seconds,
-because a visitor reads the name before the animation and then scrolls.
+The wordmark is a real typeface -- Saira Condensed, bundled under tools/fonts and
+outlined into paths at build time (see typeface.py). An `<img>`-embedded SVG
+cannot load a webfont, so shipping the curves is the only way the mark is the
+same on Windows, macOS, Linux and inside GitHub's image proxy.
+
+Composition: name at display size on the left over a ghosted skull, telemetry
+card on the right, HUD corner ticks around the frame. The glitch resolves inside
+four seconds -- a visitor reads the name before it finishes and then scrolls.
+
+Every animation is fail-open: the static attribute already holds the finished
+state, and SMIL only overrides it. A renderer without SMIL shows the art, not a
+blank panel.
 
     python tools/gen_banner.py
 """
@@ -18,78 +24,103 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import theme as TH  # noqa: E402
 import typeface as T  # noqa: E402
 
 WIDTH = 1280
-HEIGHT = 580
+HEIGHT = 600
 
-BG = "#080808"
-PANEL = "#0b0a0a"
-BORDER = "#231e1e"
-RED = "#c0392b"
-RED_HOT = "#e8543f"
-TEXT = "#e9e3d2"
-BONE = "#cfc9b6"
-MID = "#9a9a7c"
-DIM = "#6a6a58"
-PINK = "#ff8fb8"
+BG = TH.BG
+PANEL = TH.PANEL
+BORDER = TH.BORDER
+BORDER_HI = TH.BORDER_HI
+TEXT = TH.TEXT
+MID = TH.MID
+DIM = TH.DIM
+DECOR = TH.DECOR
 
-MONO = (
-    "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, "
-    "'DejaVu Sans Mono', monospace"
-)
+MONO = TH.MONO
 
-MARGIN = 64
+MARGIN = 72
 CHROME = 44
 
 MARK_SIZE = 320
 MARK_TRACKING = 10
+MARK_BASELINE = 376
 
 MARK = T.Face(T.SHOW_FACE)
-
-# (prefix, text, body colour, delay)
-TERMINAL = [
-    ("$ ", "whoami", TEXT, 1.30),
-    ("", "kanji", BONE, 1.55),
-    ("$ ", "ls ~/projects", TEXT, 2.05),
-    ("", "kagi  meido  oni  shinigami", BONE, 2.30),
-    ("$ ", "cat focus", TEXT, 2.85),
-    ("", "kernel drivers · emulation · fuzzing", BONE, 3.10),
-]
 
 PANEL_LEFT = 742
 PANEL_RIGHT = WIDTH - MARGIN
 PANEL_TOP = 96
-PANEL_BOTTOM = 404
+PANEL_BOTTOM = 416
+
+# (label, value) -- the facts the banner states, in the order they matter.
+TELEMETRY = [
+    ("identity", "kanji"),
+    ("node", "uae"),
+    ("focus", "kernel drivers"),
+    ("stack", "c / c++ / x86-64"),
+    ("repos", "kagi meido oni shinigami"),
+]
+
+# Deterministic decoration: same seed, same banner, no git churn.
+SERIAL = TH.dots(0x4B414E4A, 8)
+HASH = TH.dots(0x5349474E, 28)
+GUTTER = TH.dots(0x48455844, 4 * 52)
 
 
-def chrome() -> str:
-    dots = "".join(
-        f'<circle cx="{30 + index * 20}" cy="{CHROME / 2:.0f}" r="5.5" fill="{colour}"/>'
-        for index, colour in enumerate(("#5b2620", "#5b4a20", "#2c4a26"))
-    )
+def gutter() -> str:
+    """Hex pairs down the left edge, and a barcode down the right.
+
+    This is the texture: a dense field of meaningless-but-stable data at the
+    margins, the way a tool looks when it has been running for a while. It is
+    deterministic -- same seed, same bytes -- so the file does not churn.
+    """
+    rows = []
+    for index in range(44):
+        y = 74 + index * 10
+        chunk = GUTTER[index * 4: index * 4 + 4]
+        rows.append(
+            f'<text x="22" y="{y}" font-family="{MONO}" font-size="7" fill="{DECOR}" '
+            f'letter-spacing="1.4">{chunk[0:2]} {chunk[2:4]}</text>'
+        )
+    bars = []
+    x = WIDTH - 106
+    for index in range(22):
+        value = int(GUTTER[index * 2: index * 2 + 2], 16)
+        height = 10 + 30 * (index % 5) / 4
+        bars.append(
+            f'<rect x="{x:.1f}" y="{500 - height / 2:.1f}" width="{1.6 if value % 3 else 2.8}" '
+            f'height="{height:.1f}" fill="{DECOR}"/>'
+        )
+        x += 3.4
+    return "".join(rows) + "".join(bars)
+
+
+def top_strip() -> str:
     return f"""
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{CHROME}" fill="#0d0c0c"/>
-  <line x1="0" y1="{CHROME}" x2="{WIDTH}" y2="{CHROME}" stroke="{BORDER}"/>
-  {dots}
-  <text x="{WIDTH / 2}" y="27" text-anchor="middle" font-family="{MONO}" font-size="12"
-        fill="{DIM}" letter-spacing="0.6">kanji — profile</text>
-  <text x="{WIDTH - 26}" y="27" text-anchor="end" font-family="{MONO}" font-size="11"
-        fill="#454540">zsh</text>
+  <text x="{MARGIN}" y="46" font-family="{MONO}" font-size="10" fill="{DIM}"
+        letter-spacing="2.6">// KANJI</text>
+  <text x="{WIDTH / 2}" y="46" text-anchor="middle" font-family="{MONO}" font-size="10"
+        fill="{DECOR}" letter-spacing="2.6">SYS.{SERIAL.upper()}</text>
+  <text x="{WIDTH - MARGIN - 26}" y="46" text-anchor="end" font-family="{MONO}" font-size="10"
+        fill="{DIM}" letter-spacing="2.6">SIGNAL OK</text>
+  <line x1="{MARGIN}" y1="60" x2="{WIDTH - MARGIN}" y2="60" stroke="{BORDER}"/>
 """
 
 
 def eyebrow() -> str:
-    text = "SYSTEMS · REVERSE ENGINEERING · OFFENSIVE SECURITY"
+    text = "SYSTEMS // REVERSE ENGINEERING // OFFENSIVE SECURITY"
     return f"""
-  <text x="{MARGIN}" y="88" font-family="{MONO}" font-size="10" fill="{DIM}"
-        letter-spacing="2.6" opacity="0">
+  {TH.skull(MARGIN, 76, 15, TEXT, 0.85)}
+  <text x="{MARGIN + 26}" y="95" font-family="{MONO}" font-size="10" fill="{MID}"
+        letter-spacing="2.6" opacity="1">
     <animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.5s" fill="freeze"/>
     {text}
   </text>
-  <rect x="{MARGIN}" y="100" width="34" height="1.5" fill="{RED}" opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur="0.4s" fill="freeze"/>
-    <animate attributeName="width" from="0" to="34" begin="0.4s" dur="0.5s" fill="freeze"/>
+  <rect x="{MARGIN + 26}" y="104" width="308" height="1.4" fill="{TEXT}" opacity="1">
+    <animate attributeName="width" from="0" to="308" begin="0.35s" dur="0.6s" fill="freeze"/>
   </rect>
 """
 
@@ -98,188 +129,150 @@ def wordmark() -> str:
     run = MARK.run("kanji", MARK_SIZE, tracking=MARK_TRACKING)
     width = run["width"]
     x = MARGIN - 8
-    baseline = 356
-    wipe = width + 26
+    base = MARK_BASELINE
+    top = base - MARK_SIZE * 1.05
+    tall = MARK_SIZE * 1.35
+    wipe = width + 30
 
-    # Three layers of the same outlines: a soft red bloom, the bone body, and a
-    # thin hot copy that jitters. The bloom is the depth; the jitter is the tell.
-    body = T.emit(run, x, baseline)
-    hot = T.emit(run, x, baseline)
-    pink = T.emit(run, x, baseline)
+    body = T.emit(run, x, base)
+    echo = T.emit(run, x, base)
+    band = T.emit(run, x, base)
 
+    # Three layers, no colour: a grey echo six pixels right, the white body, and
+    # a displaced band that jumps a few times a minute. The echo is what reads as
+    # a screen out of alignment; the band is the tell that it is alive.
     return f"""
   <clipPath id="markClip">
-    <rect x="{x - 6}" y="{baseline - MARK_SIZE * 1.05:.1f}" width="{wipe:.1f}"
-          height="{MARK_SIZE * 1.35:.1f}">
-      <animate attributeName="width" from="0" to="{wipe:.1f}" begin="0.55s"
-               dur="1.05s" fill="freeze"/>
+    <rect x="{x - 8}" y="{top:.1f}" width="{wipe:.1f}" height="{tall:.1f}">
+      <animate attributeName="width" from="0" to="{wipe:.1f}" begin="0.45s"
+               dur="0.9s" fill="freeze"/>
+    </rect>
+  </clipPath>
+  <clipPath id="bandClip">
+    <rect x="{x - 40}" y="{base - 150:.1f}" width="{wipe + 80:.1f}" height="34" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0;0" keyTimes="0;0.02;0.7;0.72;1;1"
+               begin="2.4s" dur="5.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="{base - 190:.1f};{base - 40:.1f};{base - 240:.1f}"
+               keyTimes="0;0.5;1" begin="2.4s" dur="5.4s" repeatCount="indefinite"/>
     </rect>
   </clipPath>
 
   <g clip-path="url(#markClip)">
-    <g fill="{RED}" opacity="0.22" filter="url(#bloom)">{body}</g>
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0; 0 0; -2.5 0; 2 0; 0 0; 0 0; 1.5 0; 0 0"
-        keyTimes="0; 0.30; 0.315; 0.33; 0.345; 0.72; 0.735; 0.75"
-        dur="6.4s" repeatCount="indefinite"/>
-      <g fill="url(#bone)">{hot}</g>
-    </g>
-    <g fill="{PINK}" opacity="0">
-      <animate attributeName="opacity"
-        values="0;0;0.55;0;0;0;0.4;0" keyTimes="0;0.30;0.315;0.345;0.72;0.725;0.735;0.75"
-        dur="6.4s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0; 0 0; 2.5 0; -1.5 0; 0 0; 0 0; -2 0; 0 0"
-        keyTimes="0; 0.30; 0.315; 0.33; 0.345; 0.72; 0.735; 0.75"
-        dur="6.4s" repeatCount="indefinite"/>
-      {pink}
-    </g>
+    <g fill="{MID}" opacity="0.22" transform="translate(7 0)">{echo}</g>
+    <g fill="{TEXT}">{body}</g>
+    <g clip-path="url(#bandClip)" fill="{TEXT}" transform="translate(-22 0)">{band}</g>
   </g>
 
-  <rect x="{x - 6}" y="{baseline - MARK_SIZE * 1.05:.1f}" width="3"
-        height="{MARK_SIZE * 1.35:.1f}" fill="{RED_HOT}" opacity="0">
-    <animate attributeName="x" from="{x - 6}" to="{x + wipe - 9:.1f}" begin="0.55s"
-             dur="1.05s" fill="freeze"/>
-    <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.05;0.86;1"
-             begin="0.55s" dur="1.15s" fill="freeze"/>
+  <rect x="{x - 8}" y="{top:.1f}" width="2" height="{tall:.1f}" fill="{TEXT}" opacity="0">
+    <animate attributeName="x" from="{x - 8}" to="{x + wipe - 10:.1f}" begin="0.45s"
+             dur="0.9s" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.9;1"
+             begin="0.45s" dur="1s" fill="freeze"/>
   </rect>
 """
 
 
 def rule_and_tagline() -> str:
     tagline = "i take software apart to find out how it works."
-    y = 486
+    y = 504
     return f"""
-  <line x1="{MARGIN}" y1="452" x2="{MARGIN + 470}" y2="452" stroke="{RED}"
-        stroke-opacity="0.45" stroke-width="1.2"/>
-  <line x1="{MARGIN + 470}" y1="452" x2="{WIDTH - MARGIN}" y2="452" stroke="{BORDER}"/>
+  <line x1="{MARGIN}" y1="470" x2="{MARGIN + 420}" y2="470" stroke="{TEXT}"
+        stroke-opacity="0.85" stroke-width="1.2"/>
+  <line x1="{MARGIN + 420}" y1="470" x2="{WIDTH - MARGIN}" y2="470" stroke="{BORDER}"/>
   <text x="{MARGIN}" y="{y}" font-family="{MONO}" font-size="17" fill="{MID}"
         letter-spacing="0.2">{tagline}</text>
 """
 
 
-def terminal() -> str:
+def telemetry() -> str:
     width = PANEL_RIGHT - PANEL_LEFT
-    inner_left = PANEL_LEFT + 22
-    inner_width = width - 44
-    line_height = 27
-    first = PANEL_TOP + 62
+    inner = PANEL_LEFT + 24
+    value_x = inner + 96
+    first = PANEL_TOP + 74
+    step = 32
 
     rows = []
-    for index, (prefix, text, colour, delay) in enumerate(TERMINAL):
-        y = first + index * line_height
-        char = 7.02
-        length = len(text) * char
-        total = length + len(prefix) * char
-        clip = f"t{index}"
+    for index, (label, value) in enumerate(TELEMETRY):
+        y = first + index * step
         rows.append(
-            f'<clipPath id="{clip}"><rect x="{inner_left - 3}" y="{y - 17}" '
-            f'width="{total + 4:.1f}" height="24">'
-            f'<animate attributeName="width" from="0" to="{total + 4:.1f}" '
-            f'begin="{delay}s" dur="{max(0.22, len(text) * 0.016):.2f}s" fill="freeze"/>'
-            f"</rect></clipPath>"
+            f'<text x="{inner}" y="{y}" font-family="{MONO}" font-size="9.5" fill="{DIM}" '
+            f'letter-spacing="1.8">{label.upper()}</text>'
+            f'<text x="{value_x}" y="{y}" font-family="{MONO}" font-size="13" fill="{TEXT}" '
+            f'letter-spacing="0.3">{value}</text>'
         )
-        rows.append(f'<g clip-path="url(#{clip})">')
-        if prefix:
-            rows.append(
-                f'<text x="{inner_left}" y="{y}" font-family="{MONO}" font-size="14" '
-                f'textLength="{len(prefix) * char:.1f}" lengthAdjust="spacing" '
-                f'fill="{RED}">{prefix}</text>'
-            )
-        rows.append(
-            f'<text x="{inner_left + len(prefix) * char:.1f}" y="{y}" font-family="{MONO}" '
-            f'font-size="14" textLength="{length:.1f}" lengthAdjust="spacing" '
-            f'fill="{colour}">{text}</text>'
-        )
-        rows.append("</g>")
 
-    caret_y = first + len(TERMINAL) * line_height - 4
+    # A segmented meter reads as instrumentation; a smooth bar reads as a chart.
+    filled = 11
+    segments = 18
+    segment_w = 9
+    gap = 4
+    bar_y = PANEL_BOTTOM - 60
+    bar = "".join(
+        f'<rect x="{inner + i * (segment_w + gap)}" y="{bar_y}" width="{segment_w}" '
+        f'height="6" fill="{TEXT if i < filled else BORDER_HI}"/>'
+        for i in range(segments)
+    )
+
     return f"""
   <rect x="{PANEL_LEFT}" y="{PANEL_TOP}" width="{width}" height="{PANEL_BOTTOM - PANEL_TOP}"
-        rx="8" fill="{PANEL}" stroke="{BORDER}"/>
-  <rect x="{PANEL_LEFT}" y="{PANEL_TOP}" width="{width}" height="30" rx="8" fill="#100e0e"/>
-  <rect x="{PANEL_LEFT}" y="{PANEL_TOP + 20}" width="{width}" height="10" fill="#100e0e"/>
-  <line x1="{PANEL_LEFT}" y1="{PANEL_TOP + 30}" x2="{PANEL_RIGHT}" y2="{PANEL_TOP + 30}"
+        fill="{PANEL}" stroke="{BORDER}"/>
+  <line x1="{PANEL_LEFT}" y1="{PANEL_TOP + 34}" x2="{PANEL_RIGHT}" y2="{PANEL_TOP + 34}"
         stroke="{BORDER}"/>
-  <text x="{inner_left}" y="{PANEL_TOP + 20}" font-family="{MONO}" font-size="10.5"
-        fill="{DIM}" letter-spacing="1.6">~/profile · zsh</text>
-  <text x="{PANEL_RIGHT - 20}" y="{PANEL_TOP + 20}" text-anchor="end" font-family="{MONO}"
-        font-size="10.5" fill="#454540" letter-spacing="1">open source</text>
+  <text x="{inner}" y="{PANEL_TOP + 22}" font-family="{MONO}" font-size="9.5" fill="{MID}"
+        letter-spacing="2">// TELEMETRY</text>
+  <circle cx="{PANEL_RIGHT - 54}" cy="{PANEL_TOP + 18}" r="3" fill="{TEXT}" opacity="0.35">
+    <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="{PANEL_RIGHT - 24}" y="{PANEL_TOP + 22}" text-anchor="end" font-family="{MONO}"
+        font-size="9.5" fill="{DIM}" letter-spacing="2">LIVE</text>
   {"".join(rows)}
-  <rect x="{inner_left}" y="{caret_y - 11}" width="7.5" height="13" fill="{RED_HOT}"
-        opacity="0">
-    <animate attributeName="opacity" values="0;0;1;0;1;0;1;0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;0.98;1"
-             begin="3.6s" dur="1.6s" repeatCount="indefinite"/>
-  </rect>
-  <text x="{inner_left + 14}" y="{caret_y}" font-family="{MONO}" font-size="10.5"
-        fill="#454540" opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="3.6s" dur="0.4s" fill="freeze"/>
-    ready
-  </text>
-  <line x1="{PANEL_LEFT}" y1="{PANEL_BOTTOM - 34}" x2="{PANEL_RIGHT}"
-        y2="{PANEL_BOTTOM - 34}" stroke="{BORDER}"/>
-  <text x="{inner_left}" y="{PANEL_BOTTOM - 14}" font-family="{MONO}" font-size="10.5"
-        fill="#454540" letter-spacing="1.2">main · signed</text>
-  <text x="{PANEL_RIGHT - 20}" y="{PANEL_BOTTOM - 14}" text-anchor="end"
-        font-family="{MONO}" font-size="10.5" fill="#454540" letter-spacing="1.2">utf-8</text>
+  <line x1="{inner}" y1="{bar_y - 30}" x2="{PANEL_RIGHT - 24}" y2="{bar_y - 30}"
+        stroke="{BORDER}"/>
+  <text x="{inner}" y="{bar_y - 14}" font-family="{MONO}" font-size="9.5" fill="{DIM}"
+        letter-spacing="1.8">BUDGET</text>
+  {bar}
+  <text x="{inner}" y="{PANEL_BOTTOM - 16}" font-family="{MONO}" font-size="9.5"
+        fill="{DECOR}" letter-spacing="1.2">{HASH}</text>
+  <text x="{PANEL_RIGHT - 24}" y="{PANEL_BOTTOM - 16}" text-anchor="end"
+        font-family="{MONO}" font-size="9.5" fill="{DIM}" letter-spacing="1.8">[ OK ]</text>
 """
 
 
 def footer() -> str:
-    y = HEIGHT - 40
+    y = HEIGHT - 34
     return f"""
-  <line x1="{MARGIN}" y1="{y - 26}" x2="{WIDTH - MARGIN}" y2="{y - 26}" stroke="{BORDER}"/>
-  <text x="{MARGIN}" y="{y}" font-family="{MONO}" font-size="12" fill="{DIM}"
-        letter-spacing="0.6">cyberkanji.pages.dev</text>
-  <text x="{WIDTH / 2}" y="{y}" text-anchor="middle" font-family="{MONO}" font-size="12"
-        fill="#43433c" letter-spacing="0.6">UAE · open source</text>
-  <text x="{WIDTH - MARGIN}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="12"
-        fill="#43433c" letter-spacing="0.6">no templates</text>
+  <line x1="{MARGIN}" y1="{y - 30}" x2="{WIDTH - MARGIN}" y2="{y - 30}" stroke="{BORDER}"/>
+  <text x="{MARGIN}" y="{y}" font-family="{MONO}" font-size="11.5" fill="{MID}"
+        letter-spacing="0.8">cyberkanji.pages.dev</text>
+  <text x="{WIDTH / 2}" y="{y}" text-anchor="middle" font-family="{MONO}" font-size="11.5"
+        fill="{DIM}" letter-spacing="0.8">UAE // open source</text>
+  <text x="{WIDTH - MARGIN}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="11.5"
+        fill="{DIM}" letter-spacing="0.8">NO TEMPLATES</text>
 """
 
 
 def build() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}"
      viewBox="0 0 {WIDTH} {HEIGHT}" role="img"
-     aria-label="kanji — systems developer, reverse engineer, pentester">
+     aria-label="kanji -- systems developer, reverse engineer, pentester">
   <title>kanji</title>
   <defs>
-    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f4efdf"/>
-      <stop offset="58%" stop-color="{TEXT}"/>
-      <stop offset="100%" stop-color="#a9a390"/>
-    </linearGradient>
-    <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="14"/>
-    </filter>
-    <radialGradient id="wash" cx="30%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="{RED}" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="{RED}" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#ffffff" opacity="0.02"/>
+      <rect width="4" height="1" fill="#ffffff" opacity="0.022"/>
     </pattern>
-    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{RED_HOT}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{RED_HOT}" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="{RED_HOT}" stop-opacity="0"/>
-    </linearGradient>
     <clipPath id="frame">
-      <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" rx="10"/>
+      <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#frame)">
     <rect width="{WIDTH}" height="{HEIGHT}" fill="{BG}"/>
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#wash)"/>
+    {gutter()}
     <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#scan)"/>
-    <rect x="0" y="-160" width="{WIDTH}" height="160" fill="url(#sweep)">
-      <animate attributeName="y" from="-160" to="{HEIGHT + 60}" dur="8s" repeatCount="indefinite"/>
-    </rect>
-    {chrome()}{eyebrow()}{terminal()}{wordmark()}{rule_and_tagline()}{footer()}
+    {TH.brackets(14, 14, WIDTH - 28, HEIGHT - 28, 24, TH.BORDER_HI, 1.2)}
+    {top_strip()}{eyebrow()}{telemetry()}{wordmark()}{rule_and_tagline()}{footer()}
   </g>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="10" fill="none"
+  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" fill="none"
         stroke="{BORDER}"/>
 </svg>
 """

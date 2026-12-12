@@ -28,6 +28,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import theme as TH  # noqa: E402
 import typeface as T  # noqa: E402
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "cyberkanji")
@@ -35,22 +36,18 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "cyberkanji")
 WIDTH = 1000
 MARGIN = 40
 
-BG = "#080808"
-BORDER = "#211d1d"
-RED = "#c0392b"
-RED_HOT = "#e8543f"
-TEXT = "#c8c8b8"
-MID = "#999977"
-DIM = "#666655"
+BG = TH.BG
+BORDER = TH.BORDER
+TEXT = TH.TEXT
+MID = TH.MID
+DIM = TH.DIM
+DECOR = TH.DECOR
 
-MONO = (
-    "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, "
-    "'DejaVu Sans Mono', monospace"
-)
+MONO = TH.MONO
 
-# Heat steps, dark to hot. The empty cell has to be visible against the panel
-# without competing with a filled one, so it is a shade of the panel, not black.
-STEPS = ["#1d1a19", "#4a1c18", "#7d2a22", "#b23a2c", "#e8543f"]
+# Heat steps: theme owns the ramp. The empty cell has to be visible against the
+# panel without competing with a filled one, so it is a shade of the panel.
+STEPS = TH.STEPS
 
 CAL_CELL = 15
 CAL_GAP = 3
@@ -88,32 +85,15 @@ query($login: String!) {
 }
 """
 
-# Six distinguishable steps that still belong to the same palette: two hot
-# reds, a rose, an amber, an olive and a cool slate. Without the cool one the
-# bar is a single smear of red and the segments cannot be told apart.
-LANGUAGE_COLOURS = {
-    "C++": "#e8543f",
-    "C": "#c0392b",
-    "CSS": "#a85277",
-    "JavaScript": "#d9a05b",
-    "HTML": "#8b8b75",
-    "PowerShell": "#6f8b9c",
-    "Python": "#b5654f",
-    "Rust": "#8e3b46",
-    "CMake": "#5a4a3a",
-    "Shell": "#9c6b4a",
-    "C#": "#a33428",
-    "Makefile": "#6b2a22",
-    "Batchfile": "#3a1714",
-}
-
-FALLBACK_COLOURS = ["#c0392b", "#8b8b75", "#a85277", "#d9a05b", "#6f8b9c", "#5a4a3a"]
+# No hue to sort by, so segments alternate through a fixed grey ramp in rank
+# order. Neighbouring segments therefore always differ by at least one step.
+LANGUAGE_COLOURS = {}
 
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
           "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
 
-def token():
+def collect_token():
     for name in ("GITHUB_TOKEN", "GH_TOKEN", "PROFILE_TOKEN"):
         value = os.environ.get(name)
         if value:
@@ -192,9 +172,7 @@ def fmt(number):
 
 
 def language_colour(name, index):
-    if name in LANGUAGE_COLOURS:
-        return LANGUAGE_COLOURS[name]
-    return FALLBACK_COLOURS[index % len(FALLBACK_COLOURS)]
+    return TH.bar_colour(index)
 
 
 def html_escape(text):
@@ -419,8 +397,9 @@ def build(data):
      viewBox="0 0 {WIDTH} {height}" role="img"
      aria-label="contribution activity for {data['login']}">
   <title>activity</title>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="12" fill="{BG}"
+  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" fill="{BG}"
         stroke="{BORDER}"/>
+  {TH.brackets(10, 10, WIDTH - 20, height - 20, 16, TH.BORDER_HI, 1)}
   <line x1="32" y1="{DIVIDER_1}" x2="{WIDTH - 32}" y2="{DIVIDER_1}" stroke="{BORDER}"/>
   {header}
   {counters(data)}
@@ -428,10 +407,10 @@ def build(data):
   {calendar(data, geo)}
   {languages(data, geo)}
   <line x1="32" y1="{height - 26}" x2="{WIDTH - 32}" y2="{height - 26}" stroke="{BORDER}"/>
-  <text x="{MARGIN}" y="{height - 9}" font-family="{MONO}" font-size="11" fill="#4a4a42">
+  <text x="{MARGIN}" y="{height - 9}" font-family="{MONO}" font-size="11" fill="{DIM}">
     generated from the github api — no third-party widgets</text>
   <text x="{WIDTH - MARGIN}" y="{height - 9}" text-anchor="end" font-family="{MONO}"
-        font-size="11" fill="#4a4a42">{data['login']}</text>
+        font-size="11" fill="{DIM}">{data['login']}</text>
 </svg>
 """
 
@@ -449,7 +428,7 @@ def main():
         with open(args.snapshot, encoding="utf-8") as handle:
             data = json.load(handle)
     else:
-        bearer = token()
+        bearer = collect_token()
         if not bearer:
             print("no token: set GITHUB_TOKEN or log in with gh", file=sys.stderr)
             return 1

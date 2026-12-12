@@ -1,33 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="542"
-     viewBox="0 0 1000 542" role="img"
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="546"
+     viewBox="0 0 1000 546" role="img"
      aria-label="selected work: kagi , meido , oni , shinigami">
   <title>selected work</title>
   <defs>
-    <radialGradient id="wash" cx="18%" cy="0%" r="90%">
-      <stop offset="0%" stop-color="#c0392b" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#c0392b" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#ffffff" opacity="0.016"/>
+      <rect width="4" height="1" fill="#ffffff" opacity="0.022"/>
     </pattern>
     <clipPath id="frame">
-      <rect x="0" y="0" width="1000" height="542" rx="10"/>
+      <rect x="0" y="0" width="1000" height="546"/>
     </clipPath>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="1000" height="542" fill="#080808"/>
-    <rect width="1000" height="542" fill="url(#wash)"/>
-    <rect width="1000" height="542" fill="url(#scan)"/>
+    <rect width="1000" height="546" fill="#050505"/>
+    <rect width="1000" height="546" fill="url(#scan)"/>
+    <path d="M10.0 26.0V10.0H26.0" fill="none" stroke="#3a3a3a" stroke-width="1"/><path d="M990.0 26.0V10.0H974.0" fill="none" stroke="#3a3a3a" stroke-width="1"/><path d="M10.0 520.0V536.0H26.0" fill="none" stroke="#3a3a3a" stroke-width="1"/><path d="M990.0 520.0V536.0H974.0" fill="none" stroke="#3a3a3a" stroke-width="1"/>
     
-  <rect x="0.5" y="0.5" width="999" height="34" fill="#100e0e"/>
-  <line x1="0" y1="34" x2="1000" y2="34" stroke="#211d1d"/>
-  <circle cx="48" cy="20" r="4.5" fill="#5b2620"/><circle cx="64" cy="20" r="4.5" fill="#5b4a20"/><circle cx="80" cy="20" r="4.5" fill="#2c4a26"/>
-  <text x="500.0" y="23" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11"
-        fill="#666655" letter-spacing="0.8">~/work</text>
-  <text x="960" y="23" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5"
-        fill="#454540" letter-spacing="1">public</text>
+  <text x="40" y="40" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" fill="#5a5a5a"
+        letter-spacing="2.6">// WORK</text>
+  <text x="500.0" y="40" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10"
+        fill="#2e2e2e" letter-spacing="2.6">SYS.BB7E11F5</text>
+  <text x="960" y="40" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10"
+        fill="#5a5a5a" letter-spacing="2.6">4 REPOSITORIES</text>
+  <line x1="40" y1="54" x2="960" y2="54" stroke="#1f1f1f"/>
 
-  <g fill="#e9e3d2"><g transform="translate(39.0 72.0) scale(0.030000 -0.030000)">
+  <g fill="#f2f2f2"><g transform="translate(39.0 78.0) scale(0.030000 -0.030000)">
 <path d="M37.0 8.0V107.0Q103.0 100.0 151.0 100.0Q181.0 100.0 195.5 103.5Q210.0 107.0 215.5 117.0Q221.0 127.0 221.0 148.0Q221.0 171.0 218.5 180.5Q216.0 190.0 208.5 193.5Q201.0 197.0 182.0 200.0L98.0 214.0Q58.0 220.0 41.5 253.5Q25.0 287.0 25.0 363.0Q25.0 449.0 67.0 483.5Q109.0 518.0 192.0 518.0Q225.0 518.0 262.0 513.5Q299.0 509.0 322.0 502.0V402.0Q258.0 410.0 216.0 410.0Q178.0 410.0 165.5 401.5Q153.0 393.0 153.0 365.0Q153.0 343.0 155.0 334.0Q157.0 325.0 163.5 321.5Q170.0 318.0 186.0 316.0L259.0 305.0Q287.0 300.0 305.0 288.5Q323.0 277.0 334.5 246.0Q346.0 215.0 346.0 157.0Q346.0 63.0 307.0 27.5Q268.0 -8.0 187.0 -8.0Q152.0 -8.0 109.5 -3.5Q67.0 1.0 37.0 8.0Z" transform="translate(0.0 0)"/>
 <path d="M390.0 215.0H163.0Q163.0 158.0 168.0 136.0Q173.0 114.0 191.0 107.0Q209.0 100.0 256.0 100.0Q294.0 100.0 378.0 106.0V7.0Q351.0 1.0 308.0 -3.5Q265.0 -8.0 226.0 -8.0Q137.0 -8.0 96.5 18.5Q56.0 45.0 45.0 97.0Q34.0 149.0 34.0 254.0Q34.0 357.0 45.0 410.0Q56.0 463.0 95.0 490.5Q134.0 518.0 218.0 518.0Q300.0 518.0 336.5 492.5Q373.0 467.0 381.5 416.0Q390.0 365.0 390.0 254.0ZM163.0 302.0H269.0Q269.0 353.0 265.0 375.5Q261.0 398.0 251.0 404.5Q241.0 411.0 217.0 411.0Q192.0 411.0 181.5 404.0Q171.0 397.0 167.0 375.0Q163.0 353.0 163.0 302.0Z" transform="translate(407.7 0)"/>
 <path d="M46.0 0.0V743.0H175.0V0.0Z" transform="translate(869.3 0)"/>
@@ -41,63 +37,123 @@
 <path d="M46.0 510.0H168.0L172.0 426.0H180.0Q195.0 478.0 223.0 498.0Q251.0 518.0 298.0 518.0V383.0Q253.0 383.0 226.5 370.0Q200.0 357.0 187.5 324.0Q175.0 291.0 175.0 232.0V0.0H46.0Z" transform="translate(4618.3 0)"/>
 <path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(4967.0 0)"/>
 </g></g>
-  <text x="960" y="64" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-        font-size="11.5" fill="#666655">4 repositories · in reading order</text>
+  <text x="960" y="72" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+        font-size="11.5" fill="#5a5a5a">in reading order · public</text>
   <line x1="40" y1="84" x2="960" y2="84"
-        stroke="#211d1d"/>
+        stroke="#1f1f1f"/>
 
   <g>
-    <text x="40" y="116" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#666655"
+    <text x="40" y="116" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5a5a5a"
           letter-spacing="1.4">01</text>
-    <g fill="#cfc9b6"><g transform="translate(102.0 120.0) scale(0.040000 -0.040000)">
+    
+  <g transform="translate(74.0 102.0) scale(0.13000)" opacity="0.55">
+    <mask id="skull7410213">
+      <rect width="100" height="124" fill="#000"/>
+      <path d="M50 4C22 4 6 24 6 52V78C6 86 10 90 17 92L24 94V108C24 114 28 118 34 118H66C72 118 76 114 76 108V94L83 92C90 90 94 86 94 78V52C94 24 78 4 50 4Z" fill="#fff"/>
+      <rect x="20" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <rect x="58" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <path d="M50 74L43 88H57Z" fill="#000"/>
+      <rect x="30" y="100" width="5" height="18" fill="#000"/>
+      <rect x="40" y="100" width="5" height="18" fill="#000"/>
+      <rect x="50" y="100" width="5" height="18" fill="#000"/>
+      <rect x="60" y="100" width="5" height="18" fill="#000"/>
+    </mask>
+    <rect width="100" height="124" fill="#f2f2f2" mask="url(#skull7410213)"/>
+  </g>
+    <g fill="#f2f2f2"><g transform="translate(102.0 120.0) scale(0.040000 -0.040000)">
 <path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
 <path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(450.0 0)"/>
 <path d="M66.0 -192.0V-93.0Q84.0 -93.0 92.0 -94.0L177.0 -95.0Q224.0 -95.0 242.5 -87.0Q261.0 -79.0 266.0 -56.0Q271.0 -33.0 271.0 26.0V64.0H263.0Q240.0 2.0 161.0 2.0Q111.0 2.0 83.5 25.5Q56.0 49.0 45.0 103.5Q34.0 158.0 34.0 259.0Q34.0 362.0 46.0 417.5Q58.0 473.0 85.0 495.5Q112.0 518.0 162.0 518.0Q197.0 518.0 225.5 502.5Q254.0 487.0 266.0 450.0H274.0L278.0 510.0H400.0V61.0Q400.0 -43.0 389.0 -95.5Q378.0 -148.0 337.0 -175.5Q296.0 -203.0 207.0 -203.0Q171.0 -203.0 131.0 -200.0Q91.0 -197.0 66.0 -192.0ZM265.0 151.0Q271.0 175.0 271.0 259.0Q271.0 334.0 266.0 359.0Q262.0 384.0 251.5 392.5Q241.0 401.0 217.0 401.0Q190.0 401.0 180.0 393.5Q170.0 386.0 166.5 358.5Q163.0 331.0 163.0 259.0Q163.0 187.0 166.5 159.5Q170.0 132.0 180.0 124.5Q190.0 117.0 217.0 117.0Q239.0 117.0 249.5 124.0Q260.0 131.0 265.0 151.0Z" transform="translate(896.0 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1362.0 0)"/>
 </g></g>
-    <text x="102" y="156" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="672" lengthAdjust="spacing">Read-only external memory scanner for Windows x64 - pattern scan, module walk, overlay class</text><text x="102" y="175" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="263" lengthAdjust="spacing">resolution. No injection, no writes.</text>
-    <circle cx="923.5" cy="150.5" r="3.5" fill="#e8543f"/>
+    <text x="102" y="156" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="672" lengthAdjust="spacing">Read-only external memory scanner for Windows x64 - pattern scan, module walk, overlay class</text><text x="102" y="175" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="263" lengthAdjust="spacing">resolution. No injection, no writes.</text>
+    <rect x="922.4" y="146.0" width="6" height="6" fill="#dedede"/>
     <text x="960" y="154" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-          font-size="11" fill="#666655" letter-spacing="0.6">C++</text>
-    <text x="960" y="176" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#666655">1 star</text>
+          font-size="11" fill="#5a5a5a" letter-spacing="0.6">C++</text>
+    <text x="960" y="176" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#5a5a5a">1 star</text>
   </g>
-<line x1="40" y1="188" x2="960" y2="188" stroke="#211d1d"/>
+<line x1="40" y1="188" x2="960" y2="188" stroke="#1f1f1f"/>
   <g>
-    <text x="40" y="220" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#666655"
+    <text x="40" y="220" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5a5a5a"
           letter-spacing="1.4">02</text>
-    <g fill="#cfc9b6"><g transform="translate(102.0 224.0) scale(0.040000 -0.040000)">
+    
+  <g transform="translate(74.0 206.0) scale(0.13000)" opacity="0.55">
+    <mask id="skull7420613">
+      <rect width="100" height="124" fill="#000"/>
+      <path d="M50 4C22 4 6 24 6 52V78C6 86 10 90 17 92L24 94V108C24 114 28 118 34 118H66C72 118 76 114 76 108V94L83 92C90 90 94 86 94 78V52C94 24 78 4 50 4Z" fill="#fff"/>
+      <rect x="20" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <rect x="58" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <path d="M50 74L43 88H57Z" fill="#000"/>
+      <rect x="30" y="100" width="5" height="18" fill="#000"/>
+      <rect x="40" y="100" width="5" height="18" fill="#000"/>
+      <rect x="50" y="100" width="5" height="18" fill="#000"/>
+      <rect x="60" y="100" width="5" height="18" fill="#000"/>
+    </mask>
+    <rect width="100" height="124" fill="#f2f2f2" mask="url(#skull7420613)"/>
+  </g>
+    <g fill="#f2f2f2"><g transform="translate(102.0 224.0) scale(0.040000 -0.040000)">
 <path d="M495.0 276.0Q495.0 339.0 492.0 363.5Q489.0 388.0 480.5 394.5Q472.0 401.0 449.0 401.0Q425.0 401.0 415.0 391.0Q405.0 381.0 402.5 354.5Q400.0 328.0 400.0 261.0V0.0H271.0V276.0Q271.0 339.0 268.0 363.5Q265.0 388.0 256.5 394.5Q248.0 401.0 224.0 401.0Q200.0 401.0 190.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q194.0 486.0 221.0 502.0Q248.0 518.0 290.0 518.0Q335.0 518.0 359.0 501.5Q383.0 485.0 392.0 449.0H400.0Q414.0 486.0 442.0 502.0Q470.0 518.0 512.0 518.0Q558.0 518.0 582.0 499.5Q606.0 481.0 615.0 443.5Q624.0 406.0 624.0 341.0V0.0H495.0Z" transform="translate(0.0 0)"/>
 <path d="M390.0 215.0H163.0Q163.0 158.0 168.0 136.0Q173.0 114.0 191.0 107.0Q209.0 100.0 256.0 100.0Q294.0 100.0 378.0 106.0V7.0Q351.0 1.0 308.0 -3.5Q265.0 -8.0 226.0 -8.0Q137.0 -8.0 96.5 18.5Q56.0 45.0 45.0 97.0Q34.0 149.0 34.0 254.0Q34.0 357.0 45.0 410.0Q56.0 463.0 95.0 490.5Q134.0 518.0 218.0 518.0Q300.0 518.0 336.5 492.5Q373.0 467.0 381.5 416.0Q390.0 365.0 390.0 254.0ZM163.0 302.0H269.0Q269.0 353.0 265.0 375.5Q261.0 398.0 251.0 404.5Q241.0 411.0 217.0 411.0Q192.0 411.0 181.5 404.0Q171.0 397.0 167.0 375.0Q163.0 353.0 163.0 302.0Z" transform="translate(689.0 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1134.0 0)"/>
 <path d="M34.0 254.0Q34.0 357.0 45.0 413.0Q56.0 469.0 83.0 493.5Q110.0 518.0 160.0 518.0Q199.0 518.0 225.0 503.0Q251.0 488.0 264.0 456.0H271.0V743.0H400.0V0.0H278.0L274.0 60.0H266.0Q245.0 -8.0 162.0 -8.0Q112.0 -8.0 85.0 14.5Q58.0 37.0 46.0 93.0Q34.0 149.0 34.0 254.0ZM265.0 142.0Q271.0 171.0 271.0 255.0Q271.0 336.0 267.0 358.0Q263.0 384.0 252.0 393.0Q241.0 402.0 218.0 402.0Q191.0 402.0 180.5 394.0Q170.0 386.0 166.5 357.5Q163.0 329.0 163.0 255.0Q163.0 181.0 166.5 152.5Q170.0 124.0 180.5 116.0Q191.0 108.0 218.0 108.0Q239.0 108.0 249.5 115.0Q260.0 122.0 265.0 142.0Z" transform="translate(1375.0 0)"/>
 <path d="M34.0 255.0Q34.0 370.0 45.0 422.0Q56.0 474.0 94.0 496.0Q132.0 518.0 218.0 518.0Q304.0 518.0 342.0 496.0Q380.0 474.0 391.0 422.0Q402.0 370.0 402.0 255.0Q402.0 140.0 391.0 88.0Q380.0 36.0 342.0 14.0Q304.0 -8.0 218.0 -8.0Q132.0 -8.0 94.0 14.0Q56.0 36.0 45.0 88.0Q34.0 140.0 34.0 255.0ZM273.0 255.0Q273.0 335.0 270.5 363.5Q268.0 392.0 257.5 401.0Q247.0 410.0 218.0 410.0Q189.0 410.0 178.5 401.0Q168.0 392.0 165.5 363.5Q163.0 335.0 163.0 255.0Q163.0 175.0 165.5 146.5Q168.0 118.0 178.5 109.0Q189.0 100.0 218.0 100.0Q247.0 100.0 257.5 109.0Q268.0 118.0 270.5 146.5Q273.0 175.0 273.0 255.0Z" transform="translate(1841.0 0)"/>
 </g></g>
-    <text x="102" y="260" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="650" lengthAdjust="spacing">Runs a Windows x64 kernel driver without a kernel - maps a .sys into Unicorn, stubs every</text><text x="102" y="279" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="416" lengthAdjust="spacing">ntoskrnl import, calls DriverEntry and dispatches IOCTLs.</text>
-    <circle cx="923.5" cy="254.5" r="3.5" fill="#e8543f"/>
+    <text x="102" y="260" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="650" lengthAdjust="spacing">Runs a Windows x64 kernel driver without a kernel - maps a .sys into Unicorn, stubs every</text><text x="102" y="279" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="416" lengthAdjust="spacing">ntoskrnl import, calls DriverEntry and dispatches IOCTLs.</text>
+    <rect x="922.4" y="250.0" width="6" height="6" fill="#b2b2b2"/>
     <text x="960" y="258" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-          font-size="11" fill="#666655" letter-spacing="0.6">C++</text>
-    <text x="960" y="280" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#666655">1 star</text>
+          font-size="11" fill="#5a5a5a" letter-spacing="0.6">C++</text>
+    <text x="960" y="280" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#5a5a5a">1 star</text>
   </g>
-<line x1="40" y1="292" x2="960" y2="292" stroke="#211d1d"/>
+<line x1="40" y1="292" x2="960" y2="292" stroke="#1f1f1f"/>
   <g>
-    <text x="40" y="324" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#666655"
+    <text x="40" y="324" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5a5a5a"
           letter-spacing="1.4">03</text>
-    <g fill="#cfc9b6"><g transform="translate(102.0 328.0) scale(0.040000 -0.040000)">
+    
+  <g transform="translate(74.0 310.0) scale(0.13000)" opacity="0.55">
+    <mask id="skull7431013">
+      <rect width="100" height="124" fill="#000"/>
+      <path d="M50 4C22 4 6 24 6 52V78C6 86 10 90 17 92L24 94V108C24 114 28 118 34 118H66C72 118 76 114 76 108V94L83 92C90 90 94 86 94 78V52C94 24 78 4 50 4Z" fill="#fff"/>
+      <rect x="20" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <rect x="58" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <path d="M50 74L43 88H57Z" fill="#000"/>
+      <rect x="30" y="100" width="5" height="18" fill="#000"/>
+      <rect x="40" y="100" width="5" height="18" fill="#000"/>
+      <rect x="50" y="100" width="5" height="18" fill="#000"/>
+      <rect x="60" y="100" width="5" height="18" fill="#000"/>
+    </mask>
+    <rect width="100" height="124" fill="#f2f2f2" mask="url(#skull7431013)"/>
+  </g>
+    <g fill="#f2f2f2"><g transform="translate(102.0 328.0) scale(0.040000 -0.040000)">
 <path d="M34.0 255.0Q34.0 370.0 45.0 422.0Q56.0 474.0 94.0 496.0Q132.0 518.0 218.0 518.0Q304.0 518.0 342.0 496.0Q380.0 474.0 391.0 422.0Q402.0 370.0 402.0 255.0Q402.0 140.0 391.0 88.0Q380.0 36.0 342.0 14.0Q304.0 -8.0 218.0 -8.0Q132.0 -8.0 94.0 14.0Q56.0 36.0 45.0 88.0Q34.0 140.0 34.0 255.0ZM273.0 255.0Q273.0 335.0 270.5 363.5Q268.0 392.0 257.5 401.0Q247.0 410.0 218.0 410.0Q189.0 410.0 178.5 401.0Q168.0 392.0 165.5 363.5Q163.0 335.0 163.0 255.0Q163.0 175.0 165.5 146.5Q168.0 118.0 178.5 109.0Q189.0 100.0 218.0 100.0Q247.0 100.0 257.5 109.0Q268.0 118.0 270.5 146.5Q273.0 175.0 273.0 255.0Z" transform="translate(0.0 0)"/>
 <path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(456.0 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(926.0 0)"/>
 </g></g>
-    <text x="102" y="364" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="672" lengthAdjust="spacing">Read-only Windows kernel telemetry driver - process/thread/image/handle notifications into a</text><text x="102" y="383" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="372" lengthAdjust="spacing">non-paged ring, served over a METHOD_NEITHER IOCTL.</text>
-    <circle cx="938.5" cy="358.5" r="3.5" fill="#c0392b"/>
+    <text x="102" y="364" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="672" lengthAdjust="spacing">Read-only Windows kernel telemetry driver - process/thread/image/handle notifications into a</text><text x="102" y="383" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="372" lengthAdjust="spacing">non-paged ring, served over a METHOD_NEITHER IOCTL.</text>
+    <rect x="936.8" y="354.0" width="6" height="6" fill="#888888"/>
     <text x="960" y="362" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-          font-size="11" fill="#666655" letter-spacing="0.6">C</text>
-    <text x="960" y="384" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#666655">1 star</text>
+          font-size="11" fill="#5a5a5a" letter-spacing="0.6">C</text>
+    <text x="960" y="384" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#5a5a5a">1 star</text>
   </g>
-<line x1="40" y1="396" x2="960" y2="396" stroke="#211d1d"/>
+<line x1="40" y1="396" x2="960" y2="396" stroke="#1f1f1f"/>
   <g>
-    <text x="40" y="428" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#666655"
+    <text x="40" y="428" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5a5a5a"
           letter-spacing="1.4">04</text>
-    <g fill="#cfc9b6"><g transform="translate(102.0 432.0) scale(0.040000 -0.040000)">
+    
+  <g transform="translate(74.0 414.0) scale(0.13000)" opacity="0.55">
+    <mask id="skull7441413">
+      <rect width="100" height="124" fill="#000"/>
+      <path d="M50 4C22 4 6 24 6 52V78C6 86 10 90 17 92L24 94V108C24 114 28 118 34 118H66C72 118 76 114 76 108V94L83 92C90 90 94 86 94 78V52C94 24 78 4 50 4Z" fill="#fff"/>
+      <rect x="20" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <rect x="58" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <path d="M50 74L43 88H57Z" fill="#000"/>
+      <rect x="30" y="100" width="5" height="18" fill="#000"/>
+      <rect x="40" y="100" width="5" height="18" fill="#000"/>
+      <rect x="50" y="100" width="5" height="18" fill="#000"/>
+      <rect x="60" y="100" width="5" height="18" fill="#000"/>
+    </mask>
+    <rect width="100" height="124" fill="#f2f2f2" mask="url(#skull7441413)"/>
+  </g>
+    <g fill="#f2f2f2"><g transform="translate(102.0 432.0) scale(0.040000 -0.040000)">
 <path d="M37.0 8.0V107.0Q103.0 100.0 151.0 100.0Q181.0 100.0 195.5 103.5Q210.0 107.0 215.5 117.0Q221.0 127.0 221.0 148.0Q221.0 171.0 218.5 180.5Q216.0 190.0 208.5 193.5Q201.0 197.0 182.0 200.0L98.0 214.0Q58.0 220.0 41.5 253.5Q25.0 287.0 25.0 363.0Q25.0 449.0 67.0 483.5Q109.0 518.0 192.0 518.0Q225.0 518.0 262.0 513.5Q299.0 509.0 322.0 502.0V402.0Q258.0 410.0 216.0 410.0Q178.0 410.0 165.5 401.5Q153.0 393.0 153.0 365.0Q153.0 343.0 155.0 334.0Q157.0 325.0 163.5 321.5Q170.0 318.0 186.0 316.0L259.0 305.0Q287.0 300.0 305.0 288.5Q323.0 277.0 334.5 246.0Q346.0 215.0 346.0 157.0Q346.0 63.0 307.0 27.5Q268.0 -8.0 187.0 -8.0Q152.0 -8.0 109.5 -3.5Q67.0 1.0 37.0 8.0Z" transform="translate(0.0 0)"/>
 <path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V743.0H175.0V451.0H182.0Q195.0 488.0 223.5 503.0Q252.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 442.0Q406.0 404.0 406.0 337.0V0.0H277.0Z" transform="translate(391.0 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(861.0 0)"/>
@@ -108,19 +164,21 @@
 <path d="M495.0 276.0Q495.0 339.0 492.0 363.5Q489.0 388.0 480.5 394.5Q472.0 401.0 449.0 401.0Q425.0 401.0 415.0 391.0Q405.0 381.0 402.5 354.5Q400.0 328.0 400.0 261.0V0.0H271.0V276.0Q271.0 339.0 268.0 363.5Q265.0 388.0 256.5 394.5Q248.0 401.0 224.0 401.0Q200.0 401.0 190.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q194.0 486.0 221.0 502.0Q248.0 518.0 290.0 518.0Q335.0 518.0 359.0 501.5Q383.0 485.0 392.0 449.0H400.0Q414.0 486.0 442.0 502.0Q470.0 518.0 512.0 518.0Q558.0 518.0 582.0 499.5Q606.0 481.0 615.0 443.5Q624.0 406.0 624.0 341.0V0.0H495.0Z" transform="translate(2725.0 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(3414.0 0)"/>
 </g></g>
-    <text x="102" y="468" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="664" lengthAdjust="spacing">Coverage-guided IOCTL fuzzer for Windows kernel drivers - emulates the driver, proves which</text><text x="102" y="487" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#999977" textLength="358" lengthAdjust="spacing">control codes it answers, mutates until it faults</text>
-    <circle cx="923.5" cy="462.5" r="3.5" fill="#e8543f"/>
+    <text x="102" y="468" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="664" lengthAdjust="spacing">Coverage-guided IOCTL fuzzer for Windows kernel drivers - emulates the driver, proves which</text><text x="102" y="487" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#8f8f8f" textLength="358" lengthAdjust="spacing">control codes it answers, mutates until it faults</text>
+    <rect x="922.4" y="458.0" width="6" height="6" fill="#606060"/>
     <text x="960" y="466" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-          font-size="11" fill="#666655" letter-spacing="0.6">C++</text>
-    <text x="960" y="488" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#666655">1 star</text>
+          font-size="11" fill="#5a5a5a" letter-spacing="0.6">C++</text>
+    <text x="960" y="488" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#5a5a5a">1 star</text>
   </g>
 
-  <text x="40" y="528" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#43433c"
-        letter-spacing="0.6">github.com/cyberkanji</text>
-  <text x="960" y="528" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-        font-size="11" fill="#43433c" letter-spacing="0.6">all public</text>
+  <line x1="40" y1="500" x2="960"
+        y2="500" stroke="#1f1f1f"/>
+  <text x="40" y="530" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#5a5a5a"
+        letter-spacing="0.8">github.com/cyberkanji</text>
+  <text x="960" y="530" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+        font-size="11" fill="#5a5a5a" letter-spacing="0.8">ALL PUBLIC</text>
 
   </g>
-  <rect x="0.5" y="0.5" width="999" height="541" rx="10" fill="none"
-        stroke="#211d1d"/>
+  <rect x="0.5" y="0.5" width="999" height="545" fill="none"
+        stroke="#1f1f1f"/>
 </svg>

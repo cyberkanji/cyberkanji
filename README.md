@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg?v=3" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
+<img src="assets/banner.svg?v=4" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
 
 </div>
 
@@ -16,7 +16,7 @@ I have entered.
 
 <br>
 
-<img src="assets/projects.svg?v=3" alt="selected work: kagi, meido, oni, shinigami" width="1000">
+<img src="assets/projects.svg?v=4" alt="selected work: kagi, meido, oni, shinigami" width="1000">
 
 <div align="center">
 <sub>
@@ -31,7 +31,7 @@ I have entered.
 
 <br>
 
-<img src="assets/stats.svg?v=3" alt="activity, repositories, stars, followers, languages" width="1000">
+<img src="assets/stats.svg?v=4" alt="activity, repositories, stars, followers, languages" width="1000">
 
 <br>
 
@@ -81,13 +81,15 @@ pentesting · red team
 
 Most of what I build ends up as a tool with a console, a monospaced grid and no
 framework. This profile is the same: the banner, the work card and the activity
-card above are generated SVGs. The display face is Saira Condensed, bundled in
-this repository under the SIL Open Font License and outlined into paths at build
-time, so the wordmark is the same curves on every OS without a webfont; the
-headings and counters use the same face; the repository rows are read from the
-API, so the descriptions on this page are the descriptions on the repositories;
-the heatmap and the language bar come from the same query; a workflow refreshes
-it daily. Nothing here is a third-party widget with a theme argument.
+card above are generated SVGs, drawn in black and white only — no accent colour,
+no hue to lean on, so position, weight and five steps of grey do the work. The
+display face is Saira Condensed, bundled in this repository under the SIL Open
+Font License and outlined into paths at build time, so the wordmark is the same
+curves on every OS without a webfont; the headings and counters use the same
+face; the repository rows are read from the API, so the descriptions on this page
+are the descriptions on the repositories; the heatmap and the language bar come
+from the same query; a workflow refreshes it daily. Nothing here is a
+third-party widget with a theme argument.
 
 ```
 kanji@bench:~$ ls ~/projects

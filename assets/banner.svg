@@ -1,157 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="580"
-     viewBox="0 0 1280 580" role="img"
-     aria-label="kanji — systems developer, reverse engineer, pentester">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600"
+     viewBox="0 0 1280 600" role="img"
+     aria-label="kanji -- systems developer, reverse engineer, pentester">
   <title>kanji</title>
   <defs>
-    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f4efdf"/>
-      <stop offset="58%" stop-color="#e9e3d2"/>
-      <stop offset="100%" stop-color="#a9a390"/>
-    </linearGradient>
-    <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="14"/>
-    </filter>
-    <radialGradient id="wash" cx="30%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#c0392b" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#c0392b" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#ffffff" opacity="0.02"/>
+      <rect width="4" height="1" fill="#ffffff" opacity="0.022"/>
     </pattern>
-    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e8543f" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#e8543f" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#e8543f" stop-opacity="0"/>
-    </linearGradient>
     <clipPath id="frame">
-      <rect x="0" y="0" width="1280" height="580" rx="10"/>
+      <rect x="0" y="0" width="1280" height="600"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="1280" height="580" fill="#080808"/>
-    <rect width="1280" height="580" fill="url(#wash)"/>
-    <rect width="1280" height="580" fill="url(#scan)"/>
-    <rect x="0" y="-160" width="1280" height="160" fill="url(#sweep)">
-      <animate attributeName="y" from="-160" to="640" dur="8s" repeatCount="indefinite"/>
-    </rect>
+    <rect width="1280" height="600" fill="#050505"/>
+    <text x="22" y="74" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">3e 11</text><text x="22" y="84" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">71 a5</text><text x="22" y="94" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">4f ab</text><text x="22" y="104" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">7c c1</text><text x="22" y="114" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">bb a3</text><text x="22" y="124" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">1d b9</text><text x="22" y="134" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">1a 30</text><text x="22" y="144" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">e0 8a</text><text x="22" y="154" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">be 55</text><text x="22" y="164" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">0f 1c</text><text x="22" y="174" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">97 ef</text><text x="22" y="184" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">5f 13</text><text x="22" y="194" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">a0 39</text><text x="22" y="204" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">92 bf</text><text x="22" y="214" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">51 aa</text><text x="22" y="224" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">34 4e</text><text x="22" y="234" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">0e 13</text><text x="22" y="244" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">50 88</text><text x="22" y="254" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">b4 64</text><text x="22" y="264" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">ea 10</text><text x="22" y="274" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">41 06</text><text x="22" y="284" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">a4 68</text><text x="22" y="294" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">2a 20</text><text x="22" y="304" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">ec 8b</text><text x="22" y="314" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">c4 d4</text><text x="22" y="324" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">fa 42</text><text x="22" y="334" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">1e c1</text><text x="22" y="344" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">a5 61</text><text x="22" y="354" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">f4 81</text><text x="22" y="364" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">bd 39</text><text x="22" y="374" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">fc 3a</text><text x="22" y="384" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">90 c7</text><text x="22" y="394" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">5a f0</text><text x="22" y="404" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">67 01</text><text x="22" y="414" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">3e 7f</text><text x="22" y="424" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">18 8e</text><text x="22" y="434" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">42 33</text><text x="22" y="444" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">64 ad</text><text x="22" y="454" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">3f 72</text><text x="22" y="464" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">a9 9a</text><text x="22" y="474" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">47 2e</text><text x="22" y="484" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">2f 1f</text><text x="22" y="494" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">8a 06</text><text x="22" y="504" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#2e2e2e" letter-spacing="1.4">bc ef</text><rect x="1174.0" y="495.0" width="1.6" height="10.0" fill="#2e2e2e"/><rect x="1177.4" y="491.2" width="1.6" height="17.5" fill="#2e2e2e"/><rect x="1180.8" y="487.5" width="1.6" height="25.0" fill="#2e2e2e"/><rect x="1184.2" y="483.8" width="2.8" height="32.5" fill="#2e2e2e"/><rect x="1187.6" y="480.0" width="1.6" height="40.0" fill="#2e2e2e"/><rect x="1191.0" y="495.0" width="2.8" height="10.0" fill="#2e2e2e"/><rect x="1194.4" y="491.2" width="1.6" height="17.5" fill="#2e2e2e"/><rect x="1197.8" y="487.5" width="1.6" height="25.0" fill="#2e2e2e"/><rect x="1201.2" y="483.8" width="1.6" height="32.5" fill="#2e2e2e"/><rect x="1204.6" y="480.0" width="1.6" height="40.0" fill="#2e2e2e"/><rect x="1208.0" y="495.0" width="1.6" height="10.0" fill="#2e2e2e"/><rect x="1211.4" y="491.2" width="1.6" height="17.5" fill="#2e2e2e"/><rect x="1214.8" y="487.5" width="1.6" height="25.0" fill="#2e2e2e"/><rect x="1218.2" y="483.8" width="2.8" height="32.5" fill="#2e2e2e"/><rect x="1221.6" y="480.0" width="1.6" height="40.0" fill="#2e2e2e"/><rect x="1225.0" y="495.0" width="2.8" height="10.0" fill="#2e2e2e"/><rect x="1228.4" y="491.2" width="1.6" height="17.5" fill="#2e2e2e"/><rect x="1231.8" y="487.5" width="1.6" height="25.0" fill="#2e2e2e"/><rect x="1235.2" y="483.8" width="2.8" height="32.5" fill="#2e2e2e"/><rect x="1238.6" y="480.0" width="1.6" height="40.0" fill="#2e2e2e"/><rect x="1242.0" y="495.0" width="1.6" height="10.0" fill="#2e2e2e"/><rect x="1245.4" y="491.2" width="1.6" height="17.5" fill="#2e2e2e"/>
+    <rect width="1280" height="600" fill="url(#scan)"/>
+    <path d="M14.0 38.0V14.0H38.0" fill="none" stroke="#3a3a3a" stroke-width="1.2"/><path d="M1266.0 38.0V14.0H1242.0" fill="none" stroke="#3a3a3a" stroke-width="1.2"/><path d="M14.0 562.0V586.0H38.0" fill="none" stroke="#3a3a3a" stroke-width="1.2"/><path d="M1266.0 562.0V586.0H1242.0" fill="none" stroke="#3a3a3a" stroke-width="1.2"/>
     
-  <rect x="0.5" y="0.5" width="1279" height="44" fill="#0d0c0c"/>
-  <line x1="0" y1="44" x2="1280" y2="44" stroke="#231e1e"/>
-  <circle cx="30" cy="22" r="5.5" fill="#5b2620"/><circle cx="50" cy="22" r="5.5" fill="#5b4a20"/><circle cx="70" cy="22" r="5.5" fill="#2c4a26"/>
-  <text x="640.0" y="27" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
-        fill="#6a6a58" letter-spacing="0.6">kanji — profile</text>
-  <text x="1254" y="27" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11"
-        fill="#454540">zsh</text>
+  <text x="72" y="46" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" fill="#5a5a5a"
+        letter-spacing="2.6">// KANJI</text>
+  <text x="640.0" y="46" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10"
+        fill="#2e2e2e" letter-spacing="2.6">SYS.510E977D</text>
+  <text x="1182" y="46" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10"
+        fill="#5a5a5a" letter-spacing="2.6">SIGNAL OK</text>
+  <line x1="72" y1="60" x2="1208" y2="60" stroke="#1f1f1f"/>
 
-  <text x="64" y="88" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" fill="#6a6a58"
-        letter-spacing="2.6" opacity="0">
+  
+  <g transform="translate(72.0 76.0) scale(0.15000)" opacity="0.85">
+    <mask id="skull727615">
+      <rect width="100" height="124" fill="#000"/>
+      <path d="M50 4C22 4 6 24 6 52V78C6 86 10 90 17 92L24 94V108C24 114 28 118 34 118H66C72 118 76 114 76 108V94L83 92C90 90 94 86 94 78V52C94 24 78 4 50 4Z" fill="#fff"/>
+      <rect x="20" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <rect x="58" y="40" width="22" height="26" rx="9" fill="#000"/>
+      <path d="M50 74L43 88H57Z" fill="#000"/>
+      <rect x="30" y="100" width="5" height="18" fill="#000"/>
+      <rect x="40" y="100" width="5" height="18" fill="#000"/>
+      <rect x="50" y="100" width="5" height="18" fill="#000"/>
+      <rect x="60" y="100" width="5" height="18" fill="#000"/>
+    </mask>
+    <rect width="100" height="124" fill="#f2f2f2" mask="url(#skull727615)"/>
+  </g>
+  <text x="98" y="95" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" fill="#8f8f8f"
+        letter-spacing="2.6" opacity="1">
     <animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.5s" fill="freeze"/>
-    SYSTEMS · REVERSE ENGINEERING · OFFENSIVE SECURITY
+    SYSTEMS // REVERSE ENGINEERING // OFFENSIVE SECURITY
   </text>
-  <rect x="64" y="100" width="34" height="1.5" fill="#c0392b" opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur="0.4s" fill="freeze"/>
-    <animate attributeName="width" from="0" to="34" begin="0.4s" dur="0.5s" fill="freeze"/>
+  <rect x="98" y="104" width="308" height="1.4" fill="#f2f2f2" opacity="1">
+    <animate attributeName="width" from="0" to="308" begin="0.35s" dur="0.6s" fill="freeze"/>
   </rect>
 
-  <rect x="742" y="96" width="474" height="308"
-        rx="8" fill="#0b0a0a" stroke="#231e1e"/>
-  <rect x="742" y="96" width="474" height="30" rx="8" fill="#100e0e"/>
-  <rect x="742" y="116" width="474" height="10" fill="#100e0e"/>
-  <line x1="742" y1="126" x2="1216" y2="126"
-        stroke="#231e1e"/>
-  <text x="764" y="116" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5"
-        fill="#6a6a58" letter-spacing="1.6">~/profile · zsh</text>
-  <text x="1196" y="116" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-        font-size="10.5" fill="#454540" letter-spacing="1">open source</text>
-  <clipPath id="t0"><rect x="761" y="141" width="60.2" height="24"><animate attributeName="width" from="0" to="60.2" begin="1.3s" dur="0.22s" fill="freeze"/></rect></clipPath><g clip-path="url(#t0)"><text x="764" y="158" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="14.0" lengthAdjust="spacing" fill="#c0392b">$ </text><text x="778.0" y="158" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="42.1" lengthAdjust="spacing" fill="#e9e3d2">whoami</text></g><clipPath id="t1"><rect x="761" y="168" width="39.1" height="24"><animate attributeName="width" from="0" to="39.1" begin="1.55s" dur="0.22s" fill="freeze"/></rect></clipPath><g clip-path="url(#t1)"><text x="764.0" y="185" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="35.1" lengthAdjust="spacing" fill="#cfc9b6">kanji</text></g><clipPath id="t2"><rect x="761" y="195" width="109.3" height="24"><animate attributeName="width" from="0" to="109.3" begin="2.05s" dur="0.22s" fill="freeze"/></rect></clipPath><g clip-path="url(#t2)"><text x="764" y="212" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="14.0" lengthAdjust="spacing" fill="#c0392b">$ </text><text x="778.0" y="212" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="91.3" lengthAdjust="spacing" fill="#e9e3d2">ls ~/projects</text></g><clipPath id="t3"><rect x="761" y="222" width="193.5" height="24"><animate attributeName="width" from="0" to="193.5" begin="2.3s" dur="0.43s" fill="freeze"/></rect></clipPath><g clip-path="url(#t3)"><text x="764.0" y="239" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="189.5" lengthAdjust="spacing" fill="#cfc9b6">kagi  meido  oni  shinigami</text></g><clipPath id="t4"><rect x="761" y="249" width="81.2" height="24"><animate attributeName="width" from="0" to="81.2" begin="2.85s" dur="0.22s" fill="freeze"/></rect></clipPath><g clip-path="url(#t4)"><text x="764" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="14.0" lengthAdjust="spacing" fill="#c0392b">$ </text><text x="778.0" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="63.2" lengthAdjust="spacing" fill="#e9e3d2">cat focus</text></g><clipPath id="t5"><rect x="761" y="276" width="256.7" height="24"><animate attributeName="width" from="0" to="256.7" begin="3.1s" dur="0.58s" fill="freeze"/></rect></clipPath><g clip-path="url(#t5)"><text x="764.0" y="293" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" textLength="252.7" lengthAdjust="spacing" fill="#cfc9b6">kernel drivers · emulation · fuzzing</text></g>
-  <rect x="764" y="305" width="7.5" height="13" fill="#e8543f"
-        opacity="0">
-    <animate attributeName="opacity" values="0;0;1;0;1;0;1;0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;0.98;1"
-             begin="3.6s" dur="1.6s" repeatCount="indefinite"/>
-  </rect>
-  <text x="778" y="316" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5"
-        fill="#454540" opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="3.6s" dur="0.4s" fill="freeze"/>
-    ready
-  </text>
-  <line x1="742" y1="370" x2="1216"
-        y2="370" stroke="#231e1e"/>
-  <text x="764" y="390" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5"
-        fill="#454540" letter-spacing="1.2">main · signed</text>
-  <text x="1196" y="390" text-anchor="end"
-        font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" fill="#454540" letter-spacing="1.2">utf-8</text>
+  <rect x="742" y="96" width="466" height="320"
+        fill="#0a0a0a" stroke="#1f1f1f"/>
+  <line x1="742" y1="130" x2="1208" y2="130"
+        stroke="#1f1f1f"/>
+  <text x="766" y="118" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#8f8f8f"
+        letter-spacing="2">// TELEMETRY</text>
+  <circle cx="1154" cy="114" r="3" fill="#f2f2f2" opacity="0.35">
+    <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1184" y="118" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+        font-size="9.5" fill="#5a5a5a" letter-spacing="2">LIVE</text>
+  <text x="766" y="170" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a" letter-spacing="1.8">IDENTITY</text><text x="862" y="170" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#f2f2f2" letter-spacing="0.3">kanji</text><text x="766" y="202" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a" letter-spacing="1.8">NODE</text><text x="862" y="202" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#f2f2f2" letter-spacing="0.3">uae</text><text x="766" y="234" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a" letter-spacing="1.8">FOCUS</text><text x="862" y="234" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#f2f2f2" letter-spacing="0.3">kernel drivers</text><text x="766" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a" letter-spacing="1.8">STACK</text><text x="862" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#f2f2f2" letter-spacing="0.3">c / c++ / x86-64</text><text x="766" y="298" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a" letter-spacing="1.8">REPOS</text><text x="862" y="298" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#f2f2f2" letter-spacing="0.3">kagi meido oni shinigami</text>
+  <line x1="766" y1="326" x2="1184" y2="326"
+        stroke="#1f1f1f"/>
+  <text x="766" y="342" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a"
+        letter-spacing="1.8">BUDGET</text>
+  <rect x="766" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="779" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="792" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="805" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="818" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="831" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="844" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="857" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="870" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="883" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="896" y="356" width="9" height="6" fill="#f2f2f2"/><rect x="909" y="356" width="9" height="6" fill="#3a3a3a"/><rect x="922" y="356" width="9" height="6" fill="#3a3a3a"/><rect x="935" y="356" width="9" height="6" fill="#3a3a3a"/><rect x="948" y="356" width="9" height="6" fill="#3a3a3a"/><rect x="961" y="356" width="9" height="6" fill="#3a3a3a"/><rect x="974" y="356" width="9" height="6" fill="#3a3a3a"/><rect x="987" y="356" width="9" height="6" fill="#3a3a3a"/>
+  <text x="766" y="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5"
+        fill="#2e2e2e" letter-spacing="1.2">1b66c802c8bcefccd0b6b1f24eb8</text>
+  <text x="1184" y="400" text-anchor="end"
+        font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5a5a5a" letter-spacing="1.8">[ OK ]</text>
 
   <clipPath id="markClip">
-    <rect x="50" y="20.0" width="625.4"
-          height="432.0">
-      <animate attributeName="width" from="0" to="625.4" begin="0.55s"
-               dur="1.05s" fill="freeze"/>
+    <rect x="56" y="40.0" width="629.4" height="432.0">
+      <animate attributeName="width" from="0" to="629.4" begin="0.45s"
+               dur="0.9s" fill="freeze"/>
+    </rect>
+  </clipPath>
+  <clipPath id="bandClip">
+    <rect x="24" y="226.0" width="709.4" height="34" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0;0" keyTimes="0;0.02;0.7;0.72;1;1"
+               begin="2.4s" dur="5.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="186.0;336.0;136.0"
+               keyTimes="0;0.5;1" begin="2.4s" dur="5.4s" repeatCount="indefinite"/>
     </rect>
   </clipPath>
 
   <g clip-path="url(#markClip)">
-    <g fill="#c0392b" opacity="0.22" filter="url(#bloom)"><g transform="translate(56.0 356.0) scale(0.320000 -0.320000)">
+    <g fill="#8f8f8f" opacity="0.22" transform="translate(7 0)"><g transform="translate(64.0 376.0) scale(0.320000 -0.320000)">
 <path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
 <path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(461.2 0)"/>
 <path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(918.5 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM-14.0 -98.0Q14.0 -98.0 27.0 -93.0Q40.0 -88.0 43.0 -78.0Q46.0 -68.0 46.0 -46.0V510.0H175.0V7.0Q175.0 -88.0 159.5 -129.5Q144.0 -171.0 106.5 -183.5Q69.0 -196.0 -14.0 -196.0Z" transform="translate(1399.7 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1652.0 0)"/>
 </g></g>
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0; 0 0; -2.5 0; 2 0; 0 0; 0 0; 1.5 0; 0 0"
-        keyTimes="0; 0.30; 0.315; 0.33; 0.345; 0.72; 0.735; 0.75"
-        dur="6.4s" repeatCount="indefinite"/>
-      <g fill="url(#bone)"><g transform="translate(56.0 356.0) scale(0.320000 -0.320000)">
+    <g fill="#f2f2f2"><g transform="translate(64.0 376.0) scale(0.320000 -0.320000)">
 <path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
 <path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(461.2 0)"/>
 <path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(918.5 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM-14.0 -98.0Q14.0 -98.0 27.0 -93.0Q40.0 -88.0 43.0 -78.0Q46.0 -68.0 46.0 -46.0V510.0H175.0V7.0Q175.0 -88.0 159.5 -129.5Q144.0 -171.0 106.5 -183.5Q69.0 -196.0 -14.0 -196.0Z" transform="translate(1399.7 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1652.0 0)"/>
 </g></g>
-    </g>
-    <g fill="#ff8fb8" opacity="0">
-      <animate attributeName="opacity"
-        values="0;0;0.55;0;0;0;0.4;0" keyTimes="0;0.30;0.315;0.345;0.72;0.725;0.735;0.75"
-        dur="6.4s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0; 0 0; 2.5 0; -1.5 0; 0 0; 0 0; -2 0; 0 0"
-        keyTimes="0; 0.30; 0.315; 0.33; 0.345; 0.72; 0.735; 0.75"
-        dur="6.4s" repeatCount="indefinite"/>
-      <g transform="translate(56.0 356.0) scale(0.320000 -0.320000)">
+    <g clip-path="url(#bandClip)" fill="#f2f2f2" transform="translate(-22 0)"><g transform="translate(64.0 376.0) scale(0.320000 -0.320000)">
 <path d="M284.0 0.0 202.0 199.0H175.0V0.0H46.0V743.0H175.0V308.0H202.0L287.0 510.0H419.0L309.0 267.0L420.0 0.0Z" transform="translate(0.0 0)"/>
 <path d="M25.0 147.0Q25.0 206.0 37.0 239.5Q49.0 273.0 77.5 288.5Q106.0 304.0 157.0 304.0Q193.0 304.0 253.0 300.0V323.0Q253.0 365.0 246.5 382.5Q240.0 400.0 222.5 405.0Q205.0 410.0 162.0 410.0Q120.0 410.0 50.0 403.0V503.0Q125.0 518.0 201.0 518.0Q276.0 518.0 315.0 498.0Q354.0 478.0 368.0 435.0Q382.0 392.0 382.0 312.0V0.0H259.0L255.0 60.0H248.0Q235.0 23.0 206.0 7.5Q177.0 -8.0 141.0 -8.0Q79.0 -8.0 52.0 29.5Q25.0 67.0 25.0 147.0ZM242.0 123.0Q253.0 140.0 253.0 192.0V217.0H193.0Q167.0 217.0 158.5 206.0Q150.0 195.0 150.0 158.0Q150.0 126.0 158.5 115.0Q167.0 104.0 197.0 104.0Q214.0 104.0 224.5 108.0Q235.0 112.0 242.0 123.0Z" transform="translate(461.2 0)"/>
 <path d="M277.0 276.0Q277.0 340.0 274.0 364.0Q271.0 388.0 262.0 394.5Q253.0 401.0 228.0 401.0Q202.0 401.0 191.5 391.0Q181.0 381.0 178.0 353.5Q175.0 326.0 175.0 261.0V0.0H46.0V510.0H168.0L172.0 449.0H179.0Q193.0 487.0 222.0 502.5Q251.0 518.0 292.0 518.0Q340.0 518.0 364.5 499.0Q389.0 480.0 397.5 441.5Q406.0 403.0 406.0 335.0V0.0H277.0Z" transform="translate(918.5 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM-14.0 -98.0Q14.0 -98.0 27.0 -93.0Q40.0 -88.0 43.0 -78.0Q46.0 -68.0 46.0 -46.0V510.0H175.0V7.0Q175.0 -88.0 159.5 -129.5Q144.0 -171.0 106.5 -183.5Q69.0 -196.0 -14.0 -196.0Z" transform="translate(1399.7 0)"/>
 <path d="M45.0 621.0V743.0H176.0V621.0ZM46.0 0.0V510.0H175.0V0.0Z" transform="translate(1652.0 0)"/>
-</g>
-    </g>
+</g></g>
   </g>
 
-  <rect x="50" y="20.0" width="3"
-        height="432.0" fill="#e8543f" opacity="0">
-    <animate attributeName="x" from="50" to="672.4" begin="0.55s"
-             dur="1.05s" fill="freeze"/>
-    <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.05;0.86;1"
-             begin="0.55s" dur="1.15s" fill="freeze"/>
+  <rect x="56" y="40.0" width="2" height="432.0" fill="#f2f2f2" opacity="0">
+    <animate attributeName="x" from="56" to="683.4" begin="0.45s"
+             dur="0.9s" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.9;1"
+             begin="0.45s" dur="1s" fill="freeze"/>
   </rect>
 
-  <line x1="64" y1="452" x2="534" y2="452" stroke="#c0392b"
-        stroke-opacity="0.45" stroke-width="1.2"/>
-  <line x1="534" y1="452" x2="1216" y2="452" stroke="#231e1e"/>
-  <text x="64" y="486" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#9a9a7c"
+  <line x1="72" y1="470" x2="492" y2="470" stroke="#f2f2f2"
+        stroke-opacity="0.85" stroke-width="1.2"/>
+  <line x1="492" y1="470" x2="1208" y2="470" stroke="#1f1f1f"/>
+  <text x="72" y="504" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#8f8f8f"
         letter-spacing="0.2">i take software apart to find out how it works.</text>
 
-  <line x1="64" y1="514" x2="1216" y2="514" stroke="#231e1e"/>
-  <text x="64" y="540" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#6a6a58"
-        letter-spacing="0.6">cyberkanji.pages.dev</text>
-  <text x="640.0" y="540" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
-        fill="#43433c" letter-spacing="0.6">UAE · open source</text>
-  <text x="1216" y="540" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12"
-        fill="#43433c" letter-spacing="0.6">no templates</text>
+  <line x1="72" y1="536" x2="1208" y2="536" stroke="#1f1f1f"/>
+  <text x="72" y="566" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" fill="#8f8f8f"
+        letter-spacing="0.8">cyberkanji.pages.dev</text>
+  <text x="640.0" y="566" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5"
+        fill="#5a5a5a" letter-spacing="0.8">UAE // open source</text>
+  <text x="1208" y="566" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5"
+        fill="#5a5a5a" letter-spacing="0.8">NO TEMPLATES</text>
 
   </g>
-  <rect x="0.5" y="0.5" width="1279" height="579" rx="10" fill="none"
-        stroke="#231e1e"/>
+  <rect x="0.5" y="0.5" width="1279" height="599" fill="none"
+        stroke="#1f1f1f"/>
 </svg>
