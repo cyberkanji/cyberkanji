@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
+<img src="assets/banner.svg?v=2" alt="kanji — systems developer, reverse engineer, pentester" width="1280">
 
 </div>
 
@@ -16,7 +16,7 @@ I have entered.
 
 <br>
 
-<img src="assets/projects.svg" alt="selected work: kagi, meido, oni, shinigami" width="1000">
+<img src="assets/projects.svg?v=2" alt="selected work: kagi, meido, oni, shinigami" width="1000">
 
 <div align="center">
 <sub>
@@ -31,7 +31,7 @@ I have entered.
 
 <br>
 
-<img src="assets/stats.svg" alt="activity, repositories, stars, followers, languages" width="1000">
+<img src="assets/stats.svg?v=2" alt="activity, repositories, stars, followers, languages" width="1000">
 
 <br>
 
