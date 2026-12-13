@@ -16,15 +16,16 @@ I have entered.
 
 <br>
 
-<img src="assets/projects.svg?v=7" alt="selected work: kagi, meido, oni, shinigami" width="1000">
+<img src="assets/projects.svg?v=7" alt="selected work: kagi, kura, meido, oni, shinigami" width="1000">
 
 <div align="center">
 <sub>
 
 [**01 kagi**](https://github.com/cyberkanji/kagi) ·
-[**02 meido**](https://github.com/cyberkanji/meido) ·
-[**03 oni**](https://github.com/cyberkanji/oni) ·
-[**04 shinigami**](https://github.com/cyberkanji/shinigami)
+[**02 kura**](https://github.com/cyberkanji/kura) ·
+[**03 meido**](https://github.com/cyberkanji/meido) ·
+[**04 oni**](https://github.com/cyberkanji/oni) ·
+[**05 shinigami**](https://github.com/cyberkanji/shinigami)
 
 </sub>
 </div>
@@ -95,7 +96,7 @@ third-party widget with a theme argument.
 
 ```
 kanji@bench:~$ ls ~/projects
-kagi   meido   oni   shinigami
+kagi   kura   meido   oni   shinigami
 
 kanji@bench:~$ cat ./currently
 fuzzing windows kernel drivers one engine per execution
