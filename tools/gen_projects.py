@@ -1,4 +1,4 @@
-"""Renders assets/projects.svg -- the selected-work card.
+﻿"""Renders assets/projects.svg -- the selected-work card.
 
 A markdown table of projects is the single most common thing on a GitHub profile
 right after the shields. This replaces it with the same panel language as the
@@ -44,7 +44,7 @@ MONO = TH.MONO
 
 # The order is the argument. Sorted by recency the page would open on whatever
 # was touched last; this is the order the work should be read in.
-PROJECTS = ["kagi", "meido", "oni", "shinigami"]
+PROJECTS = ["kagi", "kura", "meido", "oni", "shinigami"]
 
 ROW_HEIGHT = 104
 HEAD_HEIGHT = 84
@@ -191,7 +191,7 @@ def build(rows):
     head = f"""
   <g fill="url(#p-mark)">{T.emit(heading, MARGIN - 1, HEAD_HEIGHT - 6)}</g>
   <text x="{WIDTH - MARGIN}" y="{HEAD_HEIGHT - 12}" text-anchor="end" font-family="{MONO}"
-        font-size="11.5" fill="{DIM}">in reading order · public</text>
+        font-size="11.5" fill="{DIM}">in reading order Â· public</text>
   <line x1="{MARGIN}" y1="{HEAD_HEIGHT}" x2="{WIDTH - MARGIN}" y2="{HEAD_HEIGHT}"
         stroke="{BORDER}"/>
 """
@@ -257,3 +257,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

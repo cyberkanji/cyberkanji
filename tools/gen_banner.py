@@ -1,4 +1,4 @@
-"""Renders assets/banner.svg for the cyberkanji GitHub profile.
+﻿"""Renders assets/banner.svg for the cyberkanji GitHub profile.
 
 Monochrome, but not flat: the frame is a radial falloff, the wordmark is a white
 to grey vertical gradient, the telemetry card is a plate rather than a hole.
@@ -64,7 +64,7 @@ TELEMETRY = [
     ("node", "uae"),
     ("focus", "kernel drivers"),
     ("stack", "c / c++ / x86-64"),
-    ("repos", "4 public"),
+    ("repos", "5 public"),
 ]
 
 # Deterministic decoration: same seed, same banner, no git churn.
@@ -294,3 +294,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
