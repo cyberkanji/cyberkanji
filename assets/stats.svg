@@ -235,6 +235,7 @@
 <rect x="400" y="328" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="418" y="328" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="436" y="328" width="15" height="15" rx="2" fill="#f2f2f2"/>
+<rect x="454" y="328" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="40" y="220" width="15" height="123" fill="#050505" opacity="0"><animate attributeName="opacity" from="1" to="0" begin="0.100s" dur="0.3s" fill="freeze"/></rect>
 <rect x="58" y="220" width="15" height="123" fill="#050505" opacity="0"><animate attributeName="opacity" from="1" to="0" begin="0.112s" dur="0.3s" fill="freeze"/></rect>
 <rect x="76" y="220" width="15" height="123" fill="#050505" opacity="0"><animate attributeName="opacity" from="1" to="0" begin="0.124s" dur="0.3s" fill="freeze"/></rect>
