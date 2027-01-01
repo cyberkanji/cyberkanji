@@ -53,8 +53,8 @@
 <path d="M65.0 0.0 258.0 567.0H22.0V688.0H402.0V580.0L211.0 0.0Z" transform="translate(0.0 0)"/>
 </g></g>
 <text x="375" y="175" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5a5a5a" letter-spacing="1.6">REPOSITORIES</text>
-<g fill="url(#s-mark)"><g transform="translate(611.9 149.3) scale(0.062000 -0.062000)">
-<path d="M65.0 0.0 258.0 567.0H22.0V688.0H402.0V580.0L211.0 0.0Z" transform="translate(0.0 0)"/>
+<g fill="url(#s-mark)"><g transform="translate(609.9 149.3) scale(0.062000 -0.062000)">
+<path d="M36.0 181.0Q36.0 264.0 59.0 299.5Q82.0 335.0 133.0 349.0V353.0Q86.0 366.0 64.0 405.0Q42.0 444.0 42.0 518.0Q42.0 585.0 62.5 623.5Q83.0 662.0 127.0 679.0Q171.0 696.0 244.0 696.0Q316.0 696.0 360.0 679.0Q404.0 662.0 424.5 623.5Q445.0 585.0 445.0 518.0Q445.0 443.0 423.0 404.5Q401.0 366.0 354.0 353.0V349.0Q405.0 335.0 428.0 299.5Q451.0 264.0 451.0 181.0Q451.0 112.0 431.5 71.0Q412.0 30.0 367.0 11.0Q322.0 -8.0 244.0 -8.0Q165.0 -8.0 120.0 11.0Q75.0 30.0 55.5 71.0Q36.0 112.0 36.0 181.0ZM309.0 491.0Q309.0 532.0 304.5 550.0Q300.0 568.0 287.0 573.5Q274.0 579.0 244.0 579.0Q214.0 579.0 200.5 573.5Q187.0 568.0 182.5 550.0Q178.0 532.0 178.0 491.0Q178.0 450.0 182.5 432.5Q187.0 415.0 200.5 409.5Q214.0 404.0 244.0 404.0Q273.0 404.0 286.0 409.5Q299.0 415.0 304.0 433.0Q309.0 451.0 309.0 491.0ZM312.0 199.0Q312.0 241.0 306.5 260.5Q301.0 280.0 287.5 286.0Q274.0 292.0 244.0 292.0Q213.0 292.0 199.0 286.0Q185.0 280.0 180.0 261.0Q175.0 242.0 175.0 199.0Q175.0 158.0 180.5 139.5Q186.0 121.0 200.0 115.0Q214.0 109.0 244.0 109.0Q274.0 109.0 287.5 115.0Q301.0 121.0 306.5 139.5Q312.0 158.0 312.0 199.0Z" transform="translate(0.0 0)"/>
 </g></g>
 <text x="625" y="175" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5a5a5a" letter-spacing="1.6">STARS</text>
 <g fill="url(#s-mark)"><g transform="translate(865.4 149.3) scale(0.062000 -0.062000)">
@@ -223,6 +223,7 @@
 <rect x="436" y="310" width="15" height="15" rx="2" fill="#7a7a7a"/>
 <rect x="454" y="310" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="472" y="310" width="15" height="15" rx="2" fill="#1c1c1c"/>
+<rect x="490" y="310" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="40" y="328" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="58" y="328" width="15" height="15" rx="2" fill="#1c1c1c"/>
 <rect x="76" y="328" width="15" height="15" rx="2" fill="#1c1c1c"/>
